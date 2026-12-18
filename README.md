@@ -207,7 +207,7 @@ como a equipe raciocina.
 Do canal da Sudoers, por parte do contrato. São opcionais.
 
 <!-- videos:inicio apoio -->
-## 📚 Material de apoio
+## 🎬 Cortes de apoio
 
 Cortes rápidos que ajudam no dia a dia.
 
@@ -223,7 +223,7 @@ Cortes rápidos que ajudam no dia a dia.
 <!-- videos:inicio aprofundar -->
 ## Para aprofundar
 
-Aulas mais longas, para quem quer ir além da trilha.
+Aulas e artigos mais longos, para quem quer ir além da trilha.
 
 **Parte 1 e 2 — problema, escopo e requisitos**
 
@@ -263,6 +263,15 @@ Aulas mais longas, para quem quer ir além da trilha.
 
 - [Aula 10 - Uso da Cloud](https://www.youtube.com/watch?v=jYb3bO_-6sA)
 - [DBRE com PostgreSQL | Aula 63 – Banco na nuvem e FinOps: latência e custo](https://www.youtube.com/watch?v=Cda9bu9hlSM)
+
+**A cadeia produtiva dos dados**
+
+- [Capítulo 3: O Grão, o Dado e a Máquina — A Nova Cadeia Produtiva Digital](https://medium.com/@aquino.vale/cap%C3%ADtulo-3-o-gr%C3%A3o-o-dado-e-a-m%C3%A1quina-a-nova-cadeia-produtiva-digital-8bac3aab6705) — artigo
+- [Um pouco sobre processamento massivo paralelo](https://medium.com/@aquino.vale/um-pouco-sobre-processamento-massivo-paralelo-5111ea82dfce) — artigo
+
+**Transformar dado em informação**
+
+- [Transformando dados em informação](https://medium.com/@aquino.vale/transformando-dados-em-informa%C3%A7%C3%A3o-393c8cb8298d) — artigo
 <!-- videos:fim aprofundar -->
 
 O curso completo: [do Transacional ao Big Data](https://www.youtube.com/playlist?list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT).

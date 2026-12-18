@@ -31,7 +31,7 @@ auditoria_pedidos.csv|SELECT id_pedido, dispositivo, geohash, telefone FROM publ
 EOF
 
 if [ "$falhou" = "0" ]; then
-  echo "MOMENTO CONFERIDO: as tabelas OLTP batem com $LIGA_MOMENTO."
+  echo "MOMENTO CONFERIDO: as tabelas OLTP batem com ${MOMENTO:-o momento gravado no banco}."
 else
   echo "MOMENTO DIVERGENTE: restaure com 'make restaurar-momento'."
 fi

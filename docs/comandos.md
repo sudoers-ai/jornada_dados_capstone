@@ -11,13 +11,17 @@ veja [Preparando o Windows](./windows.md).
 | \`make\` | Equivalente | Para quê |
 |---|---|---|
 | \`make verificar\` | \`bash scripts/verificar.sh\` | confere Docker, porta e memória antes de subir |
-| \`make subir\` | \`docker compose up -d --build\` | sobe o armazenamento e o container da plataforma |
+| \`make instalar\` | \`docker compose pull\` | baixa as ferramentas prontas da Jornada (só na 1a vez) |
+| \`make subir\` | \`docker compose up -d\` | sobe o armazenamento (com os dados da Liga) e a plataforma |
 | \`make status\` | \`bash scripts/status.sh\` | os serviços estão prontos? em que parte estamos? |
 | \`make derruba\` | \`docker compose down\` | para tudo, **mantendo** o banco e a entrega |
 | \`make limpar\` | \`bash scripts/limpar.sh\` (pede \`APAGAR\`) | para tudo e **apaga o banco** (a entrega fica) |
 | \`make logs s=postgres\` | \`docker compose logs -f postgres\` | segue os logs de um serviço |
 | \`make consertar\` | \`docker compose up -d --force-recreate\` | recria os containers sem apagar o banco |
 | \`make diagnostico\` | \`bash scripts/diagnostico.sh\` | relatório para a manutenção |
+| \`make atualizar\` | troca para a versão nova da Jornada | só quando não há chamado aberto |
+| \`make restaurar-momento\` | recarrega os dados da Liga (APAGA o banco) | \`SIM=1\` pula a confirmação |
+| \`make conferir-momento\` | os dados do banco batem com o momento da Liga? | a loja é a mesma em todos os cursos |
 
 ## Trabalho
 

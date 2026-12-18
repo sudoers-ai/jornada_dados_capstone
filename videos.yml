@@ -1,0 +1,64 @@
+# videos.yml - os videos do canal que apoiam o capstone, por parte do contrato,
+# mais os cortes de apoio. So ids: os titulos vem SEMPRE do catalogo (verbatim).
+# Nunca inventar id nem titulo. Este curso nao tem trilha em pastas: os videos
+# ficam todos na secao do README.
+# Gere/confira com: python3 gerar_videos.py [--conferir]
+canal: "@TalkSudoers"
+catalogo: ferramentas/familia/videos/canal_2026-12-18.tsv
+catalogo_medium: ferramentas/familia/videos/medium_2026-12-18.tsv
+curso_readme: README.md
+etapas_glob: trilha/*/README.md
+chamados_path: cenarios/{c}/chamado.md
+
+# Um corte por chamado do Junior, so onde o canal tem um que conversa com o
+# problema. No chamado ele aparece como "Dica de apoio (gratis)" (conceito,
+# nunca a resposta).
+chamados:
+  j1:
+    - Hg0D4-jEIWA
+
+# Aulas do curso "do Transacional ao Big Data", por parte do contrato.
+aprofundar:
+  Parte 1 e 2 — problema, escopo e requisitos:
+    - eMlWeO_bOyI
+    - fypYvwFgwNQ
+  Parte 3 — arquitetura e trade-offs:
+    - U2IR65IFoRo
+    - uqm6x2mjJuA
+    - NbyxUyfEU-w
+  Parte 4 — pipeline e armazenamento:
+    - Zf_tqpZoC0w
+    - EOar4HHU7wM
+  Parte 5 — contratos e testes:
+    - FdxxQfWHMeQ
+    - 8FlTcSvS_gU
+  Parte 6 — orquestração e monitoramento:
+    - teOaGidr4a8
+    - PjfHY-EWuZs
+    - yTZyATYkNj8
+    - UJb3nFhQ34s
+  Parte 7 — governança e segurança:
+    - SaSXiymcBUE
+    - p-1COTAHoS4
+    - tRf2_bHggu8
+  Parte 8 — custos e demonstração:
+    - jYb3bO_-6sA
+    - Cda9bu9hlSM
+
+# Cortes de apoio sobre a plataforma de dados de ponta a ponta.
+apoio_titulo: "## 🎬 Cortes de apoio"
+apoio:
+  A plataforma de dados de ponta a ponta:
+    - mx1U1QcI9pk
+    - wAEfPiUsmBk
+    - tRqdzuiGugA
+    - APn3exscQRI
+    - eTZ0a0qvSmQ
+
+# Artigos do Medium (so ids: o hex no fim da URL, do catalogo do Medium), por tema.
+artigos_aprofundar:
+  A cadeia produtiva dos dados:
+    - 8bac3aab6705
+    - 5111ea82dfce
+  Transformar dado em informação:
+    - 393c8cb8298d

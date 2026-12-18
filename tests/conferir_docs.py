@@ -56,7 +56,10 @@ for arq in mds():
             erros.append("%s: link quebrado -> %s" % (arq, alvo))
 
 # 2 e 3. comandos make e partes -------------------------------------------
-alvos_make = set(re.findall(r"^([a-zA-Z0-9_-]+):", ler("Makefile"), re.M))
+_texto_make = ler("Makefile")
+if os.path.isfile(os.path.join(RAIZ, "liga.mk")):
+    _texto_make += "\n" + ler("liga.mk")
+alvos_make = set(re.findall(r"^([a-zA-Z0-9_-]+):", _texto_make, re.M))
 n_make = 0
 for arq in mds():
     texto = ler(arq)

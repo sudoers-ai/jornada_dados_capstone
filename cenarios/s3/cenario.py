@@ -46,10 +46,10 @@ def desfazer():
 def _intactos():
     nc = valor("SELECT count(*) FROM chamados.s3_clientes")
     nb = valor("SELECT count(*) FROM chamados.s3_lote_bom")
-    if nc != 200 or nb != 100:
-        return (False, "a fonte do chamado mudou (%s clientes, %s no lote bom; esperado 200 e 100): "
+    if nc != 500 or nb != 100:
+        return (False, "a fonte do chamado mudou (%s clientes, %s no lote bom; esperado 500 e 100): "
                        "reabra com make cenario c=s3" % (nc, nb))
-    return (True, "a fonte do chamado esta intacta (200 clientes, 5 lotes)")
+    return (True, "a fonte do chamado esta intacta (500 clientes, 5 lotes)")
 
 
 def conferir(aberto_em):

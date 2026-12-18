@@ -1,6 +1,6 @@
 # O faturamento por segmento está inflado
 
-**De:** Rafaela, do Financeiro
+**De:** Rafaela, da Controladoria
 
 > O relatório de faturamento por **segmento de cliente** (varejo, atacado,
 > assinatura) deu um número muito acima do real — parece multiplicado. Acho que

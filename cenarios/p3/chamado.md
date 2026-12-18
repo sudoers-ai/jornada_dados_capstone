@@ -1,9 +1,9 @@
-# A carga reprocessa 180 dias toda noite
+# A carga reprocessa 181 dias toda noite
 
 **De:** Diego, da Engenharia de Dados
 
 > A tabela de **receita por dia** da camada de consumo está sendo **refeita do
-> zero** toda madrugada: 180 dias recalculados, sempre. Só chegam dados de dias
+> zero** toda madrugada: 181 dias recalculados, sempre. Só chegam dados de dias
 > novos — não faz sentido reprocessar o histórico inteiro. Deixa a carga
 > **incremental**: só os dias novos. O script é o `chamados/p3.py`.
 

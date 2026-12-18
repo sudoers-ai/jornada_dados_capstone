@@ -43,17 +43,17 @@ Aqui vai só o código, o título e quem pediu.
 
 | | O chamado | Quem pediu |
 |---|---|---|
-| `j1` | "A receita do painel não bate com a do financeiro" | Rafaela, do Financeiro |
-| `j2` | "A taxa de atraso está baixa demais" | Caio, de Operações |
-| `j3` | "O ranking de produtos saiu estranho" | Bianca, de Produto |
+| `j1` | "A receita do painel não bate com a do financeiro" | Rafaela, da Controladoria |
+| `j2` | "A taxa de atraso está baixa demais" | Paulo, da Logística |
+| `j3` | "O ranking de produtos saiu estranho" | Bruno, de Produto |
 
 ### 🟡 Pleno
 
 | | O chamado | Quem pediu |
 |---|---|---|
 | `p1` | "A carga rodou duas vezes e o faturamento dobrou" | Diego, da Engenharia de Dados |
-| `p2` | "O faturamento por segmento está inflado" | Rafaela, do Financeiro |
-| `p3` | "A carga reprocessa 180 dias toda noite" | Diego, da Engenharia de Dados |
+| `p2` | "O faturamento por segmento está inflado" | Rafaela, da Controladoria |
+| `p3` | "A carga reprocessa 181 dias toda noite" | Diego, da Engenharia de Dados |
 
 ### 🔴 Sênior
 

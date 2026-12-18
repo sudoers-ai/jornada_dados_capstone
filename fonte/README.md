@@ -14,12 +14,16 @@ O pipeline da equipe lê estes arquivos como a camada de **aterrissagem**.
 
 ## Os dados são iguais em qualquer máquina
 
-São gerados por [\`gerar.py\`](./gerar.py) com **semente fixa**. Os CSVs já vêm
-no repositório; para regenerar (o resultado é idêntico):
+São **derivados do momento da Liga** (\`v1-padrao-2026-09\`) por
+[\`extensao_capstone.py\`](./extensao_capstone.py): a mesma loja de todos os
+cursos da Jornada, com **semente fixa**. Os CSVs já vêm no repositório; para
+regenerar (idêntico, dentro do container, onde \`/momento\` existe):
 
 \`\`\`bash
-python3 fonte/gerar.py
+python3 fonte/extensao_capstone.py
 \`\`\`
 
-São 200 clientes, 2.400 pedidos e 180 dias de operação (de 2026-03-02 em diante).
+São 500 clientes, 5.000 pedidos e 181 dias de operação (de 2026-03-05 a
+2026-09-01). O que é só do capstone — UF, segmento, canal, status e as
+entregas — é uma extensão sobre o momento, que nunca altera uma linha dele.
 Há ruído de propósito — pedidos cancelados, entregas atrasadas — sempre o mesmo.

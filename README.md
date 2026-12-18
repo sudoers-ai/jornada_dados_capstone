@@ -47,7 +47,7 @@ O contrato inteiro está em **[docs/contrato.md](./docs/contrato.md)**. O resumo
 
 * [ ] **Docker** e **Docker Compose v2**
 * [ ] **\`make\`**
-* [ ] ~2 GB de RAM livres e ~2 GB de disco
+* [ ] ~2 GB de RAM livres e ~3 GB de disco (as ferramentas prontas da Jornada)
 * [ ] As ferramentas que a equipe escolher usar rodam **dentro do container**
 
 > Você não precisa instalar Python nem PostgreSQL: tudo roda em containers.
@@ -70,6 +70,20 @@ Além do Docker, falta só o \`make\`:
 
 ---
 
+## 📦 Instalar
+
+Você vai precisar do **Docker** aberto. Só isso: não precisa instalar Python
+nem PostgreSQL.
+
+1. \`make instalar\` — baixa as ferramentas prontas da Jornada (só na primeira
+   vez; depois ficam guardadas no seu computador).
+2. \`make subir\` — liga tudo e deixa o ambiente pronto, com os dados da Liga já
+   carregados.
+
+Pronto. Comece lendo o [contrato](./docs/contrato.md).
+
+---
+
 ## ▶️ Começando
 
 ### 1. Baixe o repositório
@@ -86,14 +100,20 @@ cd jornada_dados_capstone
 make verificar
 \`\`\`
 
-### 3. Suba o ambiente
+### 3. Instale as ferramentas e suba o ambiente
 
 \`\`\`bash
-make subir
+make instalar   # baixa as ferramentas prontas da Jornada (só na primeira vez)
+make subir      # liga tudo, com os dados da Liga já carregados
 \`\`\`
 
-Sobe dois serviços: o **armazenamento** (PostgreSQL) e o **container da
-plataforma** (Python), onde a equipe roda o pipeline, os contratos e os testes.
+Sobe o **armazenamento** (PostgreSQL, já com os dados da Liga carregados) e o
+**container da plataforma** (Python), onde a equipe roda o pipeline, os
+contratos e os testes.
+
+> Se um dia aparecer "há versão nova", é porque a Jornada melhorou as
+> ferramentas. Enquanto você estiver no meio de um desafio, nada muda. Quando
+> quiser atualizar, feche os desafios abertos e rode \`make atualizar\`.
 
 ### 4. Veja onde estão
 
@@ -177,7 +197,7 @@ como a equipe raciocina.
 
 | Serviço | Endereço | Para quê |
 |---|---|---|
-| **PostgreSQL** | \`localhost:9841\`, banco \`plataforma\`, usuário \`sudoers\`, senha \`password\` | o armazenamento da plataforma |
+| **PostgreSQL** | \`localhost:9841\`, banco \`plataforma\`, usuário \`sudoers\`, senha \`password\` | o armazenamento da plataforma (já com os dados da Liga) |
 | **plataforma** | container Python (\`make plataforma\` abre um shell) | onde o pipeline, os contratos e os testes da equipe rodam |
 
 ---
@@ -186,37 +206,73 @@ como a equipe raciocina.
 
 Do canal da Sudoers, por parte do contrato. São opcionais.
 
+<!-- videos:inicio apoio -->
+## 🎬 Cortes de apoio
+
+Cortes rápidos que ajudam no dia a dia.
+
+**A plataforma de dados de ponta a ponta**
+
+- [ETL ou ELT? A escolha certa faz diferença!](https://www.youtube.com/shorts/mx1U1QcI9pk)
+- [Cloud-Hybrid é o novo normal](https://www.youtube.com/shorts/wAEfPiUsmBk)
+- [Governança de Machine Learning importa!](https://www.youtube.com/shorts/tRqdzuiGugA)
+- [Como usar dados para tomar decisões eficazes   Guia Completo de Análise de Dados](https://www.youtube.com/shorts/APn3exscQRI)
+- [Dados na Tomada de Decisões  Como obter insights e direcionar sua empresa](https://www.youtube.com/shorts/eTZ0a0qvSmQ)
+<!-- videos:fim apoio -->
+
+<!-- videos:inicio aprofundar -->
+## Para aprofundar
+
+Aulas e artigos mais longos, para quem quer ir além da trilha.
+
 **Parte 1 e 2 — problema, escopo e requisitos**
-- [Mapa Engenharia de Dados — olhando para o presente](https://www.youtube.com/watch?v=eMlWeO_bOyI&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT) — o que se espera de uma plataforma hoje
-- [Data Lake vs DW vs Lakehouse](https://www.youtube.com/watch?v=fypYvwFgwNQ&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT) — onde os dados ficam, e o porquê
+
+- [Aula 01 -  Mapa Engenharia de Dados 02   Olhando para o presente](https://www.youtube.com/watch?v=eMlWeO_bOyI)
+- [Aula 17 -  Data Lake vs  DW vs Lake House](https://www.youtube.com/watch?v=fypYvwFgwNQ)
 
 **Parte 3 — arquitetura e trade-offs**
-- [Zonas e Camada Medalhão](https://www.youtube.com/watch?v=U2IR65IFoRo&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT) — bronze, silver e gold
-- [Formatos de arquivo (Hudi, Delta, Iceberg)](https://www.youtube.com/watch?v=uqm6x2mjJuA&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT) — uma decisão de arquitetura típica
-- [Data Mesh](https://www.youtube.com/watch?v=NbyxUyfEU-w&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT) — domínio e propriedade dos dados
+
+- [Aula 08 -  Zonas  e Camada Medalhão](https://www.youtube.com/watch?v=U2IR65IFoRo)
+- [Aula 12 - Formatos de Arquivos (Hudi, Delta, Iceberg)](https://www.youtube.com/watch?v=uqm6x2mjJuA)
+- [Aula 04 - Data Mesh](https://www.youtube.com/watch?v=NbyxUyfEU-w)
 
 **Parte 4 — pipeline e armazenamento**
-- [Ingestão e processamento](https://www.youtube.com/watch?v=Zf_tqpZoC0w&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT) — o começo do pipeline
-- [DBT na prática](https://www.youtube.com/watch?v=EOar4HHU7wM&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT) — transformação como código
+
+- [Aula 05 - Ingestão Processamento](https://www.youtube.com/watch?v=Zf_tqpZoC0w)
+- [Aula 14 - DBT](https://www.youtube.com/watch?v=EOar4HHU7wM)
 
 **Parte 5 — contratos e testes**
-- [Qualidade em Dados](https://www.youtube.com/watch?v=FdxxQfWHMeQ&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT) — o que um contrato de dados protege
-- [Entendendo o DBT](https://www.youtube.com/watch?v=8FlTcSvS_gU&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT) — testes de dados no fluxo
+
+- [Aula 01 - Qualidade em Dados](https://www.youtube.com/watch?v=FdxxQfWHMeQ)
+- [Aula 19 - Entendendo DBT](https://www.youtube.com/watch?v=8FlTcSvS_gU)
 
 **Parte 6 — orquestração e monitoramento**
-- [Introdução ao Airflow](https://www.youtube.com/watch?v=teOaGidr4a8&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT) — orquestrar um pipeline
-- [Airflow na prática](https://www.youtube.com/watch?v=PjfHY-EWuZs&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT) — dependências entre passos
-- [DataOps](https://www.youtube.com/watch?v=yTZyATYkNj8&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT) — integração contínua da carga
-- [DBRE — Confiabilidade, monitoramento e observabilidade](https://www.youtube.com/watch?v=UJb3nFhQ34s&list=PLJduK3kNxbUY) — SLOs e os três pilares
+
+- [Aula 20 - Introdução ao Airflow](https://www.youtube.com/watch?v=teOaGidr4a8)
+- [Aula 16 - Airflow](https://www.youtube.com/watch?v=PjfHY-EWuZs)
+- [Aula 21 - DataOps](https://www.youtube.com/watch?v=yTZyATYkNj8)
+- [DBRE com PostgreSQL | Aula 03 – Confiabilidade, monitoramento e observabilidade](https://www.youtube.com/watch?v=UJb3nFhQ34s)
 
 **Parte 7 — governança e segurança**
-- [Governança de Dados](https://www.youtube.com/watch?v=SaSXiymcBUE&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT) — catálogo, dono e acesso
-- [Ferramentas e metodologia para governança](https://www.youtube.com/watch?v=p-1COTAHoS4&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT)
-- [DBRE — Data Observability: métricas, linhagem e ferramentas](https://www.youtube.com/watch?v=tRf2_bHggu8&list=PLJduK3kNxbUY)
+
+- [Aula 02 - Governança de Dados](https://www.youtube.com/watch?v=SaSXiymcBUE)
+- [Aula 03 - Ferramentas e metodologia para governança](https://www.youtube.com/watch?v=p-1COTAHoS4)
+- [DBRE com PostgreSQL | Aula 39 – Data Observability: métricas, linhagem e ferramentas](https://www.youtube.com/watch?v=tRf2_bHggu8)
 
 **Parte 8 — custos e demonstração**
-- [Uso da Cloud](https://www.youtube.com/watch?v=jYb3bO_-6sA&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT) — onde o custo nasce
-- [DBRE — Banco na nuvem e FinOps](https://www.youtube.com/watch?v=Cda9bu9hlSM&list=PLJduK3kNxbUY) — latência e custo
+
+- [Aula 10 - Uso da Cloud](https://www.youtube.com/watch?v=jYb3bO_-6sA)
+- [DBRE com PostgreSQL | Aula 63 – Banco na nuvem e FinOps: latência e custo](https://www.youtube.com/watch?v=Cda9bu9hlSM)
+
+**A cadeia produtiva dos dados**
+
+- [Capítulo 3: O Grão, o Dado e a Máquina — A Nova Cadeia Produtiva Digital](https://medium.com/@aquino.vale/cap%C3%ADtulo-3-o-gr%C3%A3o-o-dado-e-a-m%C3%A1quina-a-nova-cadeia-produtiva-digital-8bac3aab6705) — artigo
+- [Um pouco sobre processamento massivo paralelo](https://medium.com/@aquino.vale/um-pouco-sobre-processamento-massivo-paralelo-5111ea82dfce) — artigo
+
+**Transformar dado em informação**
+
+- [Transformando dados em informação](https://medium.com/@aquino.vale/transformando-dados-em-informa%C3%A7%C3%A3o-393c8cb8298d) — artigo
+<!-- videos:fim aprofundar -->
 
 O curso completo: [do Transacional ao Big Data](https://www.youtube.com/playlist?list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT).
 

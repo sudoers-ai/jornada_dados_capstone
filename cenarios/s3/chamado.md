@@ -1,6 +1,6 @@
 # O dado ruim chegou até a diretoria
 
-**De:** Teresa, diretora de Operacoes
+**De:** Teresa, diretora de Operações
 
 > Semana passada um lote de pedidos entrou **sujo** — com valor negativo e
 > cliente que não existe — e foi parar num relatório meu sem ninguém perceber.

@@ -22,7 +22,8 @@ $(shell [ -f .env ] || cp .env.example .env 2>/dev/null)
 export COMPOSE_PROJECT_NAME PORTA_POSTGRES
 
 .PHONY: ajuda verificar subir status derruba limpar logs consertar diagnostico \
-        conferir progresso gabarito psql plataforma testar-trilha testar-docs
+        conferir progresso gabarito psql plataforma testar-trilha testar-docs \
+        rodar cenario dica cenarios testar-cenarios
 
 ajuda:  ## mostra esta ajuda
 	@echo ""
@@ -33,6 +34,7 @@ ajuda:  ## mostra esta ajuda
 	@echo ""
 	@echo "  O contrato esta no README.md; a rubrica da banca em docs/rubrica.md."
 	@echo "  A entrega da equipe fica na pasta entrega/ (comece pelos modelos em templates/)."
+	@echo "  Chamados do dia a dia (depois do contrato): make cenarios"
 	@echo ""
 
 # ---------------------------------------------------------------- ambiente
@@ -74,9 +76,13 @@ plataforma:  ## abre um shell no container da plataforma
 psql:        ## abre o psql no armazenamento (saia com \q)
 	@docker compose exec postgres psql -v ON_ERROR_STOP=1 -U sudoers -d plataforma
 
+rodar:       ## roda um arquivo .py no container (make rodar f=chamados/j1.py)
+	@test -n "$(f)" || (echo "uso: make rodar f=chamados/j1.py" && exit 1)
+	@docker compose exec -T plataforma python "$(f)"
+
 # ---------------------------------------------------------------- provas
-conferir:    ## a entrega esta completa e roda?  (p=N confere so a parte N)
-	@bash scripts/conferir.sh "$(p)"
+conferir:    ## a entrega (p=N uma parte) ou um chamado (c=j1): esta certo?
+	@if [ -n "$(c)" ]; then bash scripts/cenario.sh conferir "$(c)"; else bash scripts/conferir.sh "$(p)"; fi
 
 progresso:   ## o placar da entrega (as 8 partes, pela presenca dos arquivos)
 	@bash scripts/esperar.sh >/dev/null 2>&1 || true
@@ -91,3 +97,20 @@ testar-trilha: ## (manutencao) conferir vermelho no vazio e nas entregas .errada
 
 testar-docs: ## (manutencao) links, comandos make e as 8 partes batem entre si (sem Docker)
 	@python3 tests/conferir_docs.py
+
+# ---------------------------------------------------------- chamados do dia a dia
+cenario:     ## abre um chamado do dia a dia (make cenario c=j1); c=0 desfaz os abertos
+	@test -n "$(c)" || (echo "uso: make cenario c=j1   (c=0 desfaz os abertos; a lista: make cenarios)" && exit 1)
+	@bash scripts/cenario.sh abrir "$(c)"
+
+dica:        ## a proxima dica de um chamado (make dica c=j1)
+	@test -n "$(c)" || (echo "uso: make dica c=j1" && exit 1)
+	@bash scripts/cenario.sh dica "$(c)"
+
+cenarios:    ## os chamados do dia a dia: abertos, resolvidos e as dicas vistas
+	@bash scripts/cenario.sh listar
+
+testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA testa tambem as solucoes
+	@bash scripts/esperar.sh >/dev/null 2>&1 || true
+	@rm -rf saida/cenarios_sol; if [ -n "$(s)" ]; then mkdir -p saida && cp -r "$(s)" saida/cenarios_sol; fi
+	@docker compose exec -T plataforma python tests/testar_cenarios.py $(if $(s),--solucoes saida/cenarios_sol); r=$$?; rm -rf saida/cenarios_sol; exit $$r

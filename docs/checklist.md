@@ -48,3 +48,10 @@ pipeline e os testes).
 ### Prova final
 * [ ] \`make conferir\` termina com **Entrega completa e funcionando**
 * [ ] a equipe ensaiou a demonstração e a reação a uma mudança de cenário
+
+### Depois do contrato: os chamados do dia a dia
+Opcional, mas é assim que o dia a dia de uma plataforma aparece. São nove
+(🟢 Júnior `j1`–`j3`, 🟡 Pleno `p1`–`p3`, 🔴 Sênior `s1`–`s3`).
+* [ ] `make cenarios` lista os nove chamados
+* [ ] `make cenario c=j1` abre um chamado, `make conferir c=j1` confere, `make dica c=j1` ajuda
+* [ ] Como são feitos: [cenarios/README.md](../cenarios/README.md)

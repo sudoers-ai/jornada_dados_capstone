@@ -34,6 +34,19 @@ veja [Preparando o Windows](./windows.md).
 | \`make conferir p=4\` | \`... python -m liga.conferir 4\` | confere só uma parte (de 1 a 8) |
 | \`make progresso\` | \`... python -m liga.progresso\` | o placar das 8 partes (presença dos arquivos) |
 
+## Chamados do dia a dia
+
+Depois do contrato. Cada chamado é um problema real da plataforma, criado no seu
+ambiente. O repositório não sabe de moedas — isso é da Jornada.
+
+| `make` | Para quê |
+|---|---|
+| `make cenarios` | lista os nove chamados (abertos, resolvidos, dicas vistas) |
+| `make cenario c=j1` | abre um chamado (`c=0` desfaz os abertos) |
+| `make rodar f=chamados/j1.py` | roda o seu arquivo do chamado no container |
+| `make conferir c=j1` | resolveu? sem estragar o resto? |
+| `make dica c=j1` | a próxima dica (são 3 por chamado) |
+
 ## Manutenção (para quem mantém o repositório)
 
 | \`make\` | Para quê |
@@ -41,3 +54,4 @@ veja [Preparando o Windows](./windows.md).
 | \`make gabarito g=/caminho\` | instala a entrega de referência (privada) em \`entrega/\` |
 | \`make testar-trilha s=/caminho\` | \`conferir\` vermelho no vazio e nas entregas \`.errada*\`, verde na referência |
 | \`make testar-docs\` | links, comandos \`make\` e as 8 partes batem entre si (não precisa do Docker) |
+| `make testar-cenarios s=/caminho` | abre e reprova cada chamado; com `s=`, roda as soluções (e recusa as erradas) |

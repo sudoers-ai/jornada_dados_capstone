@@ -35,4 +35,5 @@ fi
 
 no_plataforma python -m liga.progresso
 echo -e "  A prova de verdade: ${N}make conferir${F} (confere tudo) ou ${N}make conferir p=N${F} (uma parte)."
+echo -e "  Depois do contrato, os chamados do dia a dia: ${N}make cenarios${F}."
 echo

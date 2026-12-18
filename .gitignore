@@ -5,6 +5,10 @@ __pycache__/
 .ipynb_checkpoints/
 saida/
 
+# chamados do dia a dia: o trabalho da equipe e o estado local ficam fora do git
+chamados/
+.cenarios.json
+
 # a entrega da equipe: cada um faz a sua; o repo so traz o esqueleto em entrega/README.md
 entrega/*
 !entrega/README.md

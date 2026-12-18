@@ -1,6 +1,6 @@
 # A taxa de atraso nas entregas está baixa demais
 
-**De:** Caio, de Operacoes
+**De:** Paulo, da Logística
 
 > Olhei o indicador de **atraso nas entregas** por UF e ele parece **otimista**:
 > está mais baixo do que a gente sente na rua. Desconfio que a conta está

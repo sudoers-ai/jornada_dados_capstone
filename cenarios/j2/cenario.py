@@ -24,9 +24,9 @@ def desfazer():
 
 def _intactos():
     n = valor("SELECT count(*) FROM chamados.j2_entregas")
-    if n != 2205:
-        return (False, "a fonte do chamado mudou (%s entregas; esperado 2205): reabra com make cenario c=j2" % n)
-    return (True, "a fonte do chamado esta intacta (2205 entregas)")
+    if n != 4616:
+        return (False, "a fonte do chamado mudou (%s entregas; esperado 4616): reabra com make cenario c=j2" % n)
+    return (True, "a fonte do chamado esta intacta (4616 entregas)")
 
 
 def _ref():

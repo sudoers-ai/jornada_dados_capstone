@@ -1,6 +1,6 @@
 # A receita do painel não bate com a do financeiro
 
-**De:** Rafaela, do Financeiro
+**De:** Rafaela, da Controladoria
 
 > O painel de receita por UF que a plataforma publica está **acima** do que o
 > nosso fechamento mostra, e a diferença é sempre para mais. O script que monta

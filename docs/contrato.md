@@ -54,9 +54,10 @@ não roda:
 - **Nenhuma etapa passa só por subir o ambiente.** O \`make conferir\` sempre pede
   algo que a equipe fez: o pipeline da equipe, os contratos da equipe, os testes
   da equipe. Subir os containers não aprova nada.
-- **Os dados saem iguais em qualquer máquina.** A fonte tem semente fixa
-  ([\`fonte/gerar.py\`](../fonte/gerar.py)) e as versões das bibliotecas estão
-  travadas no container. A conferência é a mesma para todos.
+- **Os dados saem iguais em qualquer máquina.** A fonte vem do momento
+  da Liga ([\`fonte/extensao_capstone.py\`](../fonte/extensao_capstone.py)) e as
+  versões das bibliotecas estão travadas na imagem da família. A conferência é
+  a mesma para todos.
 
 ## A nota
 

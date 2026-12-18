@@ -25,10 +25,10 @@ def desfazer():
 def _intactos():
     np_ = valor("SELECT count(*) FROM chamados.p2_pedidos")
     ni = valor("SELECT count(*) FROM chamados.p2_itens")
-    if np_ != 2400 or ni != 5921:
-        return (False, "a fonte do chamado mudou (%s pedidos, %s itens; esperado 2400 e 5921): "
+    if np_ != 5000 or ni != 14976:
+        return (False, "a fonte do chamado mudou (%s pedidos, %s itens; esperado 5000 e 14976): "
                        "reabra com make cenario c=p2" % (np_, ni))
-    return (True, "a fonte do chamado esta intacta (2400 pedidos, 5921 itens)")
+    return (True, "a fonte do chamado esta intacta (5000 pedidos, 14976 itens)")
 
 
 def _ref():

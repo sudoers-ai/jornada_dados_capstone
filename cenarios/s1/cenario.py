@@ -43,10 +43,10 @@ def desfazer():
 
 def _intactos():
     n = valor("SELECT count(DISTINCT cliente_id) FROM chamados.s1_eventos")
-    if n != 200:
-        return (False, "a fonte do chamado mudou (%s clientes distintos; esperado 200): "
+    if n != 500:
+        return (False, "a fonte do chamado mudou (%s clientes distintos; esperado 500): "
                        "reabra com make cenario c=s1" % n)
-    return (True, "a fonte do chamado esta intacta (200 clientes, com varios eventos)")
+    return (True, "a fonte do chamado esta intacta (500 clientes, com varios eventos)")
 
 
 def _ref():

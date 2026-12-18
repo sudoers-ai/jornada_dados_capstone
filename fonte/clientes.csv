@@ -1,201 +1,501 @@
 cliente_id,nome,uf,cidade,segmento,criado_em
-1,Cliente 001,RJ,Niteroi,varejo,2026-02-13
-2,Cliente 002,RJ,Petropolis,varejo,2026-02-07
-3,Cliente 003,RJ,Petropolis,varejo,2025-11-22
-4,Cliente 004,RJ,Petropolis,varejo,2025-04-07
-5,Cliente 005,SP,Santos,assinatura,2025-12-17
-6,Cliente 006,MG,Belo Horizonte,assinatura,2025-07-06
-7,Cliente 007,MG,Uberlandia,atacado,2025-01-31
-8,Cliente 008,SP,Santos,atacado,2026-01-10
-9,Cliente 009,SP,Sao Paulo,assinatura,2026-02-25
-10,Cliente 010,SP,Sao Paulo,assinatura,2026-01-22
-11,Cliente 011,RJ,Niteroi,varejo,2026-01-19
-12,Cliente 012,SP,Santos,varejo,2026-02-01
-13,Cliente 013,SP,Santos,assinatura,2026-02-10
-14,Cliente 014,MG,Belo Horizonte,atacado,2025-04-23
-15,Cliente 015,MG,Uberlandia,atacado,2025-11-18
-16,Cliente 016,MG,Uberlandia,assinatura,2025-10-04
-17,Cliente 017,SP,Campinas,atacado,2025-12-11
-18,Cliente 018,MG,Juiz de Fora,varejo,2025-07-31
-19,Cliente 019,SP,Santos,assinatura,2025-03-23
-20,Cliente 020,RJ,Niteroi,assinatura,2025-08-26
-21,Cliente 021,RJ,Petropolis,varejo,2025-10-20
-22,Cliente 022,SP,Campinas,atacado,2025-07-20
-23,Cliente 023,RJ,Petropolis,atacado,2025-03-10
-24,Cliente 024,RJ,Petropolis,varejo,2025-04-16
-25,Cliente 025,RJ,Rio de Janeiro,assinatura,2025-01-28
-26,Cliente 026,SP,Santos,atacado,2025-03-07
-27,Cliente 027,RJ,Petropolis,assinatura,2025-05-02
-28,Cliente 028,RJ,Rio de Janeiro,varejo,2025-08-20
-29,Cliente 029,RJ,Petropolis,atacado,2025-09-16
-30,Cliente 030,RJ,Rio de Janeiro,atacado,2025-08-30
-31,Cliente 031,SP,Campinas,atacado,2025-02-10
-32,Cliente 032,MG,Uberlandia,assinatura,2025-05-29
-33,Cliente 033,MG,Belo Horizonte,assinatura,2025-09-27
-34,Cliente 034,RJ,Niteroi,atacado,2025-11-29
-35,Cliente 035,MG,Juiz de Fora,varejo,2025-05-29
-36,Cliente 036,RJ,Petropolis,assinatura,2026-01-18
-37,Cliente 037,RJ,Petropolis,varejo,2025-07-24
-38,Cliente 038,RJ,Niteroi,varejo,2025-03-06
-39,Cliente 039,MG,Uberlandia,atacado,2026-02-08
-40,Cliente 040,SP,Santos,atacado,2025-05-06
-41,Cliente 041,MG,Juiz de Fora,assinatura,2025-03-02
-42,Cliente 042,MG,Belo Horizonte,atacado,2025-08-21
-43,Cliente 043,SP,Santos,assinatura,2025-06-08
-44,Cliente 044,SP,Sao Paulo,varejo,2025-09-14
-45,Cliente 045,MG,Uberlandia,assinatura,2026-01-05
-46,Cliente 046,RJ,Petropolis,assinatura,2025-08-29
-47,Cliente 047,MG,Belo Horizonte,assinatura,2025-10-15
-48,Cliente 048,SP,Campinas,varejo,2025-07-28
-49,Cliente 049,RJ,Rio de Janeiro,varejo,2025-01-28
-50,Cliente 050,MG,Juiz de Fora,assinatura,2025-04-17
-51,Cliente 051,SP,Santos,assinatura,2025-03-25
-52,Cliente 052,MG,Uberlandia,assinatura,2025-10-15
-53,Cliente 053,RJ,Niteroi,assinatura,2025-10-16
-54,Cliente 054,RJ,Rio de Janeiro,varejo,2025-10-06
-55,Cliente 055,MG,Juiz de Fora,assinatura,2025-12-15
-56,Cliente 056,SP,Campinas,atacado,2025-07-20
-57,Cliente 057,SP,Santos,assinatura,2025-12-19
-58,Cliente 058,SP,Sao Paulo,assinatura,2025-11-28
-59,Cliente 059,MG,Juiz de Fora,assinatura,2025-07-23
-60,Cliente 060,SP,Campinas,varejo,2025-07-04
-61,Cliente 061,MG,Uberlandia,atacado,2025-12-29
-62,Cliente 062,SP,Campinas,varejo,2025-11-12
-63,Cliente 063,SP,Santos,assinatura,2025-10-07
-64,Cliente 064,RJ,Niteroi,varejo,2025-09-29
-65,Cliente 065,MG,Uberlandia,atacado,2025-06-14
-66,Cliente 066,MG,Juiz de Fora,assinatura,2025-10-22
-67,Cliente 067,RJ,Rio de Janeiro,varejo,2025-07-30
-68,Cliente 068,SP,Santos,atacado,2025-11-11
-69,Cliente 069,RJ,Petropolis,atacado,2025-07-14
-70,Cliente 070,RJ,Petropolis,assinatura,2025-10-10
-71,Cliente 071,SP,Santos,varejo,2025-07-03
-72,Cliente 072,MG,Belo Horizonte,varejo,2025-07-01
-73,Cliente 073,RJ,Petropolis,varejo,2025-08-12
-74,Cliente 074,SP,Santos,assinatura,2026-02-26
-75,Cliente 075,SP,Campinas,atacado,2025-03-27
-76,Cliente 076,SP,Campinas,assinatura,2025-02-13
-77,Cliente 077,MG,Juiz de Fora,atacado,2025-03-08
-78,Cliente 078,SP,Campinas,atacado,2025-08-03
-79,Cliente 079,RJ,Petropolis,atacado,2025-03-23
-80,Cliente 080,RJ,Petropolis,atacado,2025-03-24
-81,Cliente 081,SP,Sao Paulo,varejo,2025-06-20
-82,Cliente 082,SP,Campinas,varejo,2025-05-29
-83,Cliente 083,MG,Juiz de Fora,atacado,2025-11-06
-84,Cliente 084,MG,Belo Horizonte,assinatura,2025-06-06
-85,Cliente 085,RJ,Niteroi,varejo,2025-11-07
-86,Cliente 086,RJ,Rio de Janeiro,assinatura,2025-07-29
-87,Cliente 087,MG,Belo Horizonte,atacado,2025-11-21
-88,Cliente 088,RJ,Petropolis,varejo,2025-04-15
-89,Cliente 089,SP,Santos,varejo,2025-12-01
-90,Cliente 090,RJ,Petropolis,varejo,2025-12-18
-91,Cliente 091,MG,Juiz de Fora,assinatura,2025-02-04
-92,Cliente 092,RJ,Rio de Janeiro,varejo,2025-11-20
-93,Cliente 093,SP,Sao Paulo,assinatura,2025-08-10
-94,Cliente 094,RJ,Niteroi,assinatura,2025-08-13
-95,Cliente 095,SP,Sao Paulo,atacado,2025-09-25
-96,Cliente 096,RJ,Petropolis,atacado,2026-01-10
-97,Cliente 097,SP,Campinas,assinatura,2025-07-31
-98,Cliente 098,RJ,Rio de Janeiro,varejo,2026-02-11
-99,Cliente 099,MG,Uberlandia,assinatura,2025-04-06
-100,Cliente 100,SP,Santos,assinatura,2025-12-03
-101,Cliente 101,MG,Belo Horizonte,atacado,2025-09-27
-102,Cliente 102,RJ,Niteroi,varejo,2026-01-18
-103,Cliente 103,MG,Uberlandia,assinatura,2025-09-16
-104,Cliente 104,MG,Belo Horizonte,assinatura,2025-04-30
-105,Cliente 105,SP,Sao Paulo,atacado,2025-03-13
-106,Cliente 106,MG,Juiz de Fora,atacado,2026-02-08
-107,Cliente 107,SP,Santos,atacado,2025-12-13
-108,Cliente 108,MG,Belo Horizonte,atacado,2025-08-29
-109,Cliente 109,RJ,Petropolis,varejo,2025-02-24
-110,Cliente 110,MG,Juiz de Fora,assinatura,2025-07-05
-111,Cliente 111,MG,Juiz de Fora,varejo,2025-08-01
-112,Cliente 112,MG,Belo Horizonte,assinatura,2025-05-14
-113,Cliente 113,SP,Campinas,assinatura,2025-11-28
-114,Cliente 114,SP,Santos,assinatura,2026-03-01
-115,Cliente 115,MG,Uberlandia,atacado,2025-09-17
-116,Cliente 116,SP,Santos,atacado,2025-02-20
-117,Cliente 117,SP,Campinas,atacado,2025-06-12
-118,Cliente 118,MG,Belo Horizonte,atacado,2025-11-07
-119,Cliente 119,RJ,Rio de Janeiro,atacado,2025-10-07
-120,Cliente 120,MG,Uberlandia,assinatura,2026-02-18
-121,Cliente 121,SP,Santos,varejo,2025-09-21
-122,Cliente 122,MG,Uberlandia,varejo,2025-08-03
-123,Cliente 123,SP,Campinas,varejo,2026-02-20
-124,Cliente 124,MG,Uberlandia,atacado,2025-12-30
-125,Cliente 125,MG,Juiz de Fora,varejo,2025-03-04
-126,Cliente 126,RJ,Petropolis,atacado,2025-12-30
-127,Cliente 127,SP,Santos,varejo,2025-05-09
-128,Cliente 128,RJ,Niteroi,atacado,2025-11-08
-129,Cliente 129,SP,Santos,atacado,2025-10-06
-130,Cliente 130,SP,Santos,assinatura,2025-03-12
-131,Cliente 131,RJ,Petropolis,varejo,2026-03-02
-132,Cliente 132,SP,Santos,varejo,2025-08-14
-133,Cliente 133,RJ,Rio de Janeiro,assinatura,2026-01-21
-134,Cliente 134,SP,Santos,varejo,2025-08-03
-135,Cliente 135,RJ,Niteroi,atacado,2025-05-28
-136,Cliente 136,MG,Juiz de Fora,varejo,2026-01-18
-137,Cliente 137,SP,Sao Paulo,assinatura,2025-12-23
-138,Cliente 138,MG,Uberlandia,assinatura,2025-08-03
-139,Cliente 139,SP,Santos,atacado,2025-10-23
-140,Cliente 140,MG,Juiz de Fora,atacado,2025-02-25
-141,Cliente 141,SP,Campinas,atacado,2025-06-26
-142,Cliente 142,RJ,Petropolis,atacado,2025-07-03
-143,Cliente 143,SP,Campinas,assinatura,2026-01-19
-144,Cliente 144,SP,Sao Paulo,varejo,2025-04-12
-145,Cliente 145,MG,Juiz de Fora,assinatura,2025-08-14
-146,Cliente 146,RJ,Niteroi,assinatura,2026-02-16
-147,Cliente 147,MG,Uberlandia,assinatura,2025-02-08
-148,Cliente 148,RJ,Niteroi,assinatura,2025-09-05
-149,Cliente 149,SP,Campinas,assinatura,2025-03-26
-150,Cliente 150,RJ,Rio de Janeiro,varejo,2025-08-10
-151,Cliente 151,SP,Campinas,atacado,2025-09-27
-152,Cliente 152,RJ,Petropolis,varejo,2025-05-17
-153,Cliente 153,MG,Uberlandia,atacado,2026-01-13
-154,Cliente 154,SP,Sao Paulo,atacado,2025-09-22
-155,Cliente 155,RJ,Niteroi,atacado,2025-11-15
-156,Cliente 156,MG,Uberlandia,assinatura,2025-02-24
-157,Cliente 157,SP,Sao Paulo,assinatura,2025-03-17
-158,Cliente 158,SP,Santos,atacado,2026-02-15
-159,Cliente 159,RJ,Rio de Janeiro,assinatura,2025-05-20
-160,Cliente 160,RJ,Petropolis,varejo,2025-08-08
-161,Cliente 161,RJ,Niteroi,varejo,2025-05-27
-162,Cliente 162,RJ,Petropolis,assinatura,2025-07-21
-163,Cliente 163,RJ,Niteroi,assinatura,2025-06-02
-164,Cliente 164,SP,Santos,varejo,2025-09-02
-165,Cliente 165,MG,Juiz de Fora,atacado,2025-07-13
-166,Cliente 166,SP,Campinas,varejo,2025-12-27
-167,Cliente 167,SP,Sao Paulo,varejo,2026-02-04
-168,Cliente 168,SP,Sao Paulo,atacado,2025-05-02
-169,Cliente 169,SP,Santos,assinatura,2025-10-30
-170,Cliente 170,SP,Campinas,atacado,2026-01-11
-171,Cliente 171,RJ,Rio de Janeiro,varejo,2025-10-12
-172,Cliente 172,SP,Campinas,varejo,2025-05-21
-173,Cliente 173,RJ,Niteroi,assinatura,2025-09-16
-174,Cliente 174,SP,Sao Paulo,assinatura,2025-05-30
-175,Cliente 175,MG,Uberlandia,varejo,2025-12-30
-176,Cliente 176,MG,Uberlandia,varejo,2025-10-24
-177,Cliente 177,SP,Sao Paulo,atacado,2026-01-05
-178,Cliente 178,MG,Juiz de Fora,varejo,2025-07-24
-179,Cliente 179,MG,Belo Horizonte,atacado,2025-10-08
-180,Cliente 180,SP,Sao Paulo,atacado,2025-08-28
-181,Cliente 181,SP,Campinas,atacado,2025-06-04
-182,Cliente 182,SP,Campinas,atacado,2025-09-27
-183,Cliente 183,RJ,Petropolis,varejo,2026-02-05
-184,Cliente 184,SP,Sao Paulo,atacado,2025-08-21
-185,Cliente 185,SP,Sao Paulo,atacado,2025-11-18
-186,Cliente 186,RJ,Rio de Janeiro,atacado,2026-02-27
-187,Cliente 187,MG,Juiz de Fora,atacado,2025-06-30
-188,Cliente 188,SP,Sao Paulo,atacado,2025-03-09
-189,Cliente 189,SP,Sao Paulo,atacado,2025-08-03
-190,Cliente 190,SP,Sao Paulo,varejo,2025-06-10
-191,Cliente 191,MG,Uberlandia,varejo,2025-08-01
-192,Cliente 192,SP,Sao Paulo,atacado,2025-01-29
-193,Cliente 193,MG,Uberlandia,atacado,2025-09-04
-194,Cliente 194,MG,Juiz de Fora,atacado,2025-12-21
-195,Cliente 195,SP,Campinas,atacado,2025-06-24
-196,Cliente 196,SP,Sao Paulo,atacado,2025-05-08
-197,Cliente 197,RJ,Petropolis,atacado,2025-09-13
-198,Cliente 198,SP,Santos,atacado,2025-11-19
-199,Cliente 199,RJ,Niteroi,atacado,2026-01-15
-200,Cliente 200,SP,Sao Paulo,atacado,2025-11-22
+1,Thomas Camargo,MG,Belo Horizonte,atacado,2025-11-30
+2,Sra. Luara Ribeiro,RJ,Rio de Janeiro,assinatura,2025-06-11
+3,Mateus Rocha,RJ,Petropolis,assinatura,2025-09-09
+4,Hadassa Moraes,RJ,Petropolis,varejo,2025-06-05
+5,Apollo Aparecida,RJ,Petropolis,varejo,2025-05-11
+6,Alana Sá,MG,Uberlandia,atacado,2025-08-23
+7,Ravi Rios,MG,Juiz de Fora,assinatura,2025-02-17
+8,Milena da Luz,MG,Belo Horizonte,assinatura,2025-07-19
+9,Liam Nogueira,SP,Campinas,atacado,2025-03-26
+10,Ana Liz Costela,RJ,Rio de Janeiro,assinatura,2026-02-25
+11,João Gabriel Lopes,RJ,Rio de Janeiro,varejo,2025-03-04
+12,Srta. Antonella Ramos,RJ,Niteroi,assinatura,2026-02-08
+13,Otto da Cunha,MG,Belo Horizonte,atacado,2025-03-05
+14,Daniela da Costa,MG,Juiz de Fora,assinatura,2025-03-04
+15,Apollo das Neves,SP,Sao Paulo,atacado,2025-08-09
+16,Ana Cecília Ferreira,RJ,Niteroi,assinatura,2025-11-03
+17,Emanuelly Siqueira,RJ,Petropolis,varejo,2025-04-10
+18,Joaquim Sá,SP,Santos,atacado,2025-05-10
+19,João Guilherme Novais,SP,Campinas,atacado,2025-04-30
+20,Ayla da Rocha,MG,Uberlandia,varejo,2025-09-08
+21,Leandro da Cunha,MG,Uberlandia,varejo,2025-11-28
+22,Larissa Brito,MG,Belo Horizonte,atacado,2025-05-30
+23,Carolina Porto,MG,Juiz de Fora,assinatura,2025-02-28
+24,Pietra Camargo,MG,Belo Horizonte,assinatura,2025-03-21
+25,Oliver Pereira,MG,Belo Horizonte,atacado,2025-03-12
+26,Heitor da Luz,SP,Sao Paulo,atacado,2026-02-27
+27,João Pedro Santos,MG,Uberlandia,assinatura,2025-03-26
+28,João Felipe Casa Grande,SP,Sao Paulo,varejo,2025-12-30
+29,Pedro Lucas Barros,RJ,Niteroi,assinatura,2025-08-10
+30,Olivia Moreira,RJ,Niteroi,atacado,2025-04-21
+31,Lucas Jesus,SP,Sao Paulo,varejo,2026-02-02
+32,Dra. Nicole Jesus,SP,Sao Paulo,atacado,2025-07-31
+33,Arthur Pires,RJ,Rio de Janeiro,assinatura,2025-02-21
+34,Daniela Monteiro,RJ,Petropolis,atacado,2025-06-15
+35,Sr. Bernardo da Mota,MG,Belo Horizonte,assinatura,2026-01-06
+36,Rodrigo Ferreira,RJ,Niteroi,assinatura,2026-01-29
+37,Dr. Mateus Gomes,MG,Juiz de Fora,atacado,2025-11-10
+38,Anthony Gabriel Silveira,RJ,Rio de Janeiro,varejo,2025-09-26
+39,Liam Pires,MG,Belo Horizonte,atacado,2025-06-08
+40,Enzo Sales,RJ,Petropolis,varejo,2025-12-26
+41,Maria Sophia Nunes,MG,Belo Horizonte,assinatura,2025-11-25
+42,Sra. Natália da Cunha,MG,Juiz de Fora,assinatura,2025-10-12
+43,Matheus Mendes,MG,Belo Horizonte,varejo,2025-03-11
+44,Dr. João Pedro Vasconcelos,SP,Santos,varejo,2025-09-04
+45,Srta. Luana Viana,SP,Campinas,assinatura,2025-09-21
+46,Maria Clara Moura,RJ,Rio de Janeiro,atacado,2025-03-05
+47,Maria Laura Novais,MG,Uberlandia,assinatura,2025-05-26
+48,Isabel Melo,RJ,Rio de Janeiro,assinatura,2025-09-05
+49,Arthur Miguel da Rosa,SP,Sao Paulo,varejo,2025-08-23
+50,Srta. Rebeca Pimenta,RJ,Niteroi,atacado,2026-03-01
+51,Maria Laura da Mota,RJ,Rio de Janeiro,varejo,2026-01-21
+52,Gabrielly Azevedo,RJ,Petropolis,varejo,2025-06-23
+53,José Cavalcanti,SP,Sao Paulo,varejo,2025-08-07
+54,Dr. Vinicius Camargo,RJ,Petropolis,atacado,2025-12-21
+55,Dr. Raul Ramos,MG,Belo Horizonte,atacado,2025-09-27
+56,Diogo Azevedo,RJ,Petropolis,varejo,2025-06-24
+57,Sr. Yuri Silveira,SP,Santos,assinatura,2026-01-10
+58,Dr. Marcelo Cassiano,SP,Campinas,assinatura,2025-07-07
+59,Luísa Rios,SP,Campinas,varejo,2025-06-29
+60,Heloisa Caldeira,MG,Juiz de Fora,atacado,2025-10-24
+61,Leonardo Fernandes,SP,Sao Paulo,atacado,2025-08-12
+62,Eduarda Freitas,RJ,Petropolis,varejo,2025-10-09
+63,Melina Leão,SP,Santos,atacado,2025-08-01
+64,Ana Laura Abreu,RJ,Rio de Janeiro,assinatura,2026-01-18
+65,Yasmin Santos,MG,Juiz de Fora,varejo,2025-02-04
+66,Paulo Oliveira,MG,Juiz de Fora,varejo,2025-11-29
+67,Isabelly Lopes,MG,Belo Horizonte,assinatura,2025-07-30
+68,Sr. Vinícius Moraes,SP,Sao Paulo,assinatura,2025-11-06
+69,Srta. Emanuelly Vargas,SP,Santos,assinatura,2025-05-19
+70,Kamilly Pastor,SP,Campinas,assinatura,2025-06-22
+71,Sofia Gomes,RJ,Petropolis,varejo,2025-10-15
+72,Bella Fernandes,RJ,Rio de Janeiro,assinatura,2025-04-22
+73,Maria Luísa Vasconcelos,MG,Juiz de Fora,assinatura,2025-09-24
+74,Cecília Ferreira,MG,Uberlandia,assinatura,2026-02-13
+75,Luiz Miguel das Neves,MG,Juiz de Fora,varejo,2025-08-31
+76,Vinicius Andrade,MG,Uberlandia,atacado,2025-10-17
+77,Isaac Macedo,SP,Campinas,varejo,2025-02-11
+78,Sarah Moura,SP,Campinas,varejo,2025-03-07
+79,Elisa da Mata,MG,Uberlandia,assinatura,2025-11-16
+80,Marcelo da Costa,SP,Campinas,varejo,2025-09-24
+81,Davi Miguel Teixeira,RJ,Petropolis,varejo,2025-02-04
+82,Isaac da Rosa,SP,Sao Paulo,varejo,2025-05-10
+83,Alexandre Pimenta,MG,Juiz de Fora,atacado,2025-04-12
+84,Sra. Maria Fernanda da Cunha,RJ,Niteroi,varejo,2025-07-03
+85,Sr. Ravi Sampaio,RJ,Rio de Janeiro,assinatura,2025-12-08
+86,Luana Moraes,MG,Uberlandia,assinatura,2025-06-06
+87,Maya Guerra,SP,Campinas,assinatura,2026-02-24
+88,Anna Liz Lopes,SP,Campinas,assinatura,2026-01-27
+89,Melina Ferreira,MG,Belo Horizonte,assinatura,2025-07-01
+90,Maysa Andrade,RJ,Petropolis,atacado,2025-05-09
+91,Davi Miguel Moura,SP,Sao Paulo,varejo,2025-01-30
+92,Pietro Cunha,RJ,Niteroi,assinatura,2025-11-08
+93,Luiz Felipe Santos,SP,Campinas,atacado,2025-12-17
+94,Isaac Vieira,RJ,Rio de Janeiro,atacado,2026-01-16
+95,Noah Vargas,RJ,Petropolis,atacado,2025-06-17
+96,Emilly Vargas,RJ,Rio de Janeiro,atacado,2025-03-03
+97,Srta. Manuella Moreira,MG,Uberlandia,atacado,2025-07-05
+98,Srta. Daniela Cavalcante,MG,Juiz de Fora,assinatura,2025-07-07
+99,Oliver Pinto,RJ,Petropolis,assinatura,2025-06-08
+100,Srta. Eduarda Macedo,RJ,Niteroi,assinatura,2025-02-16
+101,Bianca Dias,RJ,Niteroi,atacado,2025-05-07
+102,Levi Correia,RJ,Petropolis,atacado,2025-12-06
+103,Maria Aragão,MG,Juiz de Fora,atacado,2025-02-04
+104,Augusto Guerra,MG,Uberlandia,assinatura,2025-12-22
+105,Aylla Gonçalves,RJ,Rio de Janeiro,assinatura,2025-03-14
+106,Lucas Gabriel Melo,MG,Belo Horizonte,assinatura,2025-09-11
+107,Samuel Santos,MG,Belo Horizonte,varejo,2025-07-30
+108,Julia Rezende,MG,Uberlandia,assinatura,2025-10-07
+109,Sr. Gabriel Almeida,SP,Santos,atacado,2026-02-05
+110,Luan Ribeiro,MG,Juiz de Fora,assinatura,2025-12-04
+111,Kaique Câmara,RJ,Niteroi,atacado,2025-09-16
+112,Ísis Garcia,RJ,Niteroi,varejo,2025-12-01
+113,Gabriela Nascimento,RJ,Petropolis,assinatura,2025-07-10
+114,Benjamim Brito,MG,Belo Horizonte,atacado,2025-10-18
+115,Luna da Paz,SP,Santos,assinatura,2025-07-29
+116,Arthur Miguel Albuquerque,RJ,Petropolis,atacado,2025-12-07
+117,Elisa Siqueira,RJ,Niteroi,atacado,2025-12-08
+118,Maria Liz Rios,MG,Uberlandia,atacado,2025-03-09
+119,Anthony da Luz,RJ,Rio de Janeiro,varejo,2025-09-07
+120,Maria Eduarda Pimenta,SP,Santos,assinatura,2025-12-17
+121,Anna Liz Moura,RJ,Petropolis,assinatura,2025-04-06
+122,Pedro Miguel Camargo,RJ,Petropolis,assinatura,2025-05-23
+123,Ravi Rocha,RJ,Rio de Janeiro,varejo,2025-03-19
+124,Bento Azevedo,RJ,Niteroi,atacado,2025-04-26
+125,Ágatha Carvalho,MG,Belo Horizonte,varejo,2025-06-11
+126,Letícia Martins,MG,Belo Horizonte,atacado,2025-12-06
+127,Mariah Pimenta,RJ,Rio de Janeiro,atacado,2025-12-25
+128,Maria Liz Macedo,SP,Campinas,assinatura,2025-10-04
+129,Vicente Câmara,RJ,Petropolis,atacado,2025-08-16
+130,Maria Vitória Jesus,RJ,Rio de Janeiro,varejo,2025-06-28
+131,Davi Luiz Gomes,RJ,Rio de Janeiro,atacado,2025-08-13
+132,Esther Teixeira,MG,Uberlandia,atacado,2025-12-09
+133,Isabelly Sampaio,RJ,Rio de Janeiro,varejo,2025-07-19
+134,Sara Martins,RJ,Rio de Janeiro,varejo,2026-01-09
+135,Yuri Pacheco,MG,Uberlandia,atacado,2025-01-29
+136,Dr. José Miguel Teixeira,SP,Santos,atacado,2025-05-21
+137,Sr. Vinicius Andrade,RJ,Petropolis,varejo,2025-08-24
+138,Mirella Freitas,RJ,Rio de Janeiro,varejo,2025-09-19
+139,Sarah Sampaio,SP,Santos,atacado,2025-11-16
+140,Maria Fernanda Guerra,MG,Uberlandia,assinatura,2025-10-31
+141,Alexia Sampaio,MG,Uberlandia,varejo,2026-02-24
+142,João Lucas Nogueira,RJ,Niteroi,atacado,2025-01-26
+143,Isabella Nunes,SP,Santos,atacado,2025-09-03
+144,Igor Barbosa,RJ,Petropolis,assinatura,2025-12-06
+145,Francisco Rodrigues,RJ,Rio de Janeiro,atacado,2025-04-23
+146,Sra. Luiza Fonseca,SP,Santos,assinatura,2025-12-27
+147,Sophie Jesus,MG,Juiz de Fora,atacado,2025-09-19
+148,Sr. Vicente Cavalcante,MG,Uberlandia,varejo,2025-09-30
+149,Rodrigo Viana,SP,Campinas,atacado,2025-07-13
+150,Mateus Farias,RJ,Petropolis,atacado,2025-04-19
+151,Dra. Rebeca Oliveira,SP,Sao Paulo,atacado,2025-02-17
+152,Apollo Siqueira,RJ,Petropolis,atacado,2025-03-06
+153,Isaque da Cunha,MG,Uberlandia,varejo,2025-04-15
+154,Zoe Peixoto,RJ,Niteroi,assinatura,2025-12-18
+155,Bianca Albuquerque,MG,Juiz de Fora,assinatura,2025-10-15
+156,Juan Leão,MG,Juiz de Fora,assinatura,2025-11-05
+157,Rael Dias,MG,Uberlandia,atacado,2025-04-30
+158,Luísa Novais,MG,Juiz de Fora,atacado,2025-06-12
+159,Paulo Gomes,SP,Santos,atacado,2025-12-24
+160,Danilo da Luz,MG,Uberlandia,atacado,2025-09-12
+161,Erick Rocha,MG,Juiz de Fora,varejo,2025-10-02
+162,Mathias Leão,RJ,Niteroi,atacado,2026-02-12
+163,Luara Machado,RJ,Petropolis,varejo,2025-09-07
+164,Enzo Barros,SP,Sao Paulo,assinatura,2025-06-03
+165,Danilo da Mata,RJ,Petropolis,atacado,2025-09-01
+166,Milena da Luz,MG,Belo Horizonte,assinatura,2026-01-07
+167,Gustavo Costela,RJ,Petropolis,assinatura,2025-02-20
+168,Aylla Carvalho,SP,Sao Paulo,varejo,2026-02-02
+169,Cecília Oliveira,MG,Uberlandia,assinatura,2025-07-16
+170,Alexandre Vasconcelos,RJ,Petropolis,assinatura,2025-04-17
+171,Lorenzo da Paz,MG,Belo Horizonte,varejo,2025-02-01
+172,Pedro Lucas Marques,RJ,Petropolis,atacado,2026-01-13
+173,Dra. Eloah Aragão,MG,Belo Horizonte,varejo,2025-09-12
+174,Heloisa Moreira,SP,Santos,varejo,2025-02-03
+175,Cauã Caldeira,RJ,Petropolis,assinatura,2025-02-04
+176,Heitor Pires,MG,Juiz de Fora,atacado,2025-02-13
+177,Isadora da Mota,MG,Belo Horizonte,atacado,2025-02-20
+178,Sabrina Gomes,MG,Juiz de Fora,atacado,2025-10-24
+179,Ana Sophia Almeida,SP,Santos,atacado,2025-04-28
+180,Zoe Nascimento,MG,Juiz de Fora,atacado,2025-09-28
+181,Pedro Henrique Siqueira,RJ,Niteroi,varejo,2026-02-02
+182,Alice Santos,RJ,Niteroi,atacado,2025-09-04
+183,Bárbara Vargas,SP,Santos,assinatura,2025-10-07
+184,Enzo Freitas,MG,Juiz de Fora,varejo,2025-04-02
+185,Maria Isis Cassiano,RJ,Petropolis,assinatura,2025-02-17
+186,Dante Montenegro,MG,Uberlandia,varejo,2025-09-10
+187,Aurora Novaes,RJ,Petropolis,atacado,2025-05-05
+188,Ísis Teixeira,RJ,Rio de Janeiro,atacado,2025-02-25
+189,Dr. Cauã Costela,SP,Santos,assinatura,2025-05-14
+190,Bryan Pacheco,MG,Uberlandia,varejo,2025-10-27
+191,Luara Gonçalves,SP,Campinas,atacado,2025-02-23
+192,Milena Martins,MG,Juiz de Fora,atacado,2026-01-11
+193,Liz Santos,SP,Sao Paulo,assinatura,2025-12-21
+194,Nathan Machado,RJ,Rio de Janeiro,varejo,2026-01-08
+195,Maria Liz Freitas,SP,Santos,atacado,2025-10-01
+196,Benicio Cavalcante,RJ,Niteroi,assinatura,2025-05-19
+197,Melissa Cassiano,RJ,Rio de Janeiro,atacado,2025-02-04
+198,Guilherme Ramos,SP,Sao Paulo,varejo,2025-06-20
+199,Maria Julia da Mata,SP,Santos,assinatura,2025-09-17
+200,Isadora Ribeiro,RJ,Petropolis,atacado,2025-03-03
+201,Arthur Santos,MG,Belo Horizonte,varejo,2025-12-17
+202,Igor Pereira,RJ,Rio de Janeiro,atacado,2026-01-24
+203,Cecília Vasconcelos,RJ,Rio de Janeiro,atacado,2025-07-15
+204,Sra. Raquel Rezende,MG,Uberlandia,atacado,2026-02-02
+205,Srta. Maria Júlia Vargas,RJ,Niteroi,atacado,2026-01-27
+206,Luiz Felipe Dias,RJ,Niteroi,assinatura,2025-08-09
+207,Srta. Ana Julia Gomes,RJ,Petropolis,atacado,2025-01-27
+208,Brayan Andrade,RJ,Rio de Janeiro,varejo,2026-02-25
+209,Rodrigo Santos,MG,Belo Horizonte,assinatura,2026-02-10
+210,Isaac Brito,SP,Santos,assinatura,2025-08-09
+211,Aylla Alves,SP,Campinas,assinatura,2025-05-15
+212,Ester Freitas,MG,Juiz de Fora,varejo,2025-12-01
+213,Calebe Barros,MG,Belo Horizonte,varejo,2025-01-30
+214,Anna Liz Gonçalves,RJ,Petropolis,varejo,2025-10-26
+215,Bruno Rodrigues,RJ,Niteroi,assinatura,2025-10-09
+216,Alice Viana,SP,Sao Paulo,varejo,2025-10-07
+217,Laura Nascimento,SP,Santos,atacado,2025-08-30
+218,Murilo Andrade,SP,Sao Paulo,atacado,2025-10-06
+219,Beatriz da Conceição,RJ,Niteroi,atacado,2025-09-25
+220,Dr. Valentim Freitas,SP,Sao Paulo,varejo,2025-04-26
+221,Ana Laura da Cruz,MG,Belo Horizonte,varejo,2025-03-28
+222,Samuel Peixoto,RJ,Niteroi,assinatura,2026-02-08
+223,Heitor Câmara,RJ,Niteroi,assinatura,2025-09-22
+224,Lorena Silva,RJ,Petropolis,varejo,2025-10-16
+225,Maria Laura Pacheco,SP,Santos,assinatura,2025-05-09
+226,Joana Rezende,SP,Sao Paulo,varejo,2025-11-19
+227,Sara da Rocha,MG,Uberlandia,atacado,2025-07-30
+228,Letícia Cavalcante,RJ,Niteroi,atacado,2025-12-14
+229,Maria Câmara,SP,Sao Paulo,atacado,2025-09-02
+230,Brayan Melo,RJ,Niteroi,varejo,2025-06-02
+231,Natália Casa Grande,SP,Sao Paulo,atacado,2025-03-28
+232,Giovanna Teixeira,MG,Juiz de Fora,varejo,2025-12-23
+233,André Andrade,RJ,Petropolis,atacado,2025-10-09
+234,Dr. Leonardo Cardoso,SP,Santos,varejo,2025-08-26
+235,Samuel Fogaça,MG,Belo Horizonte,atacado,2025-12-07
+236,Arthur Miguel Garcia,MG,Juiz de Fora,assinatura,2025-10-17
+237,Isis Melo,RJ,Petropolis,varejo,2025-01-26
+238,Sr. João Miguel Camargo,MG,Belo Horizonte,assinatura,2025-12-04
+239,Theo Costela,MG,Juiz de Fora,atacado,2025-11-11
+240,Ana Vitória Silveira,SP,Campinas,atacado,2025-11-29
+241,Luara Lima,MG,Juiz de Fora,atacado,2025-06-13
+242,Luigi Cirino,SP,Santos,assinatura,2025-09-10
+243,Dra. Ana Liz Castro,RJ,Rio de Janeiro,atacado,2025-09-10
+244,Brenda Jesus,MG,Uberlandia,assinatura,2025-01-29
+245,Sr. Rodrigo Ferreira,MG,Juiz de Fora,atacado,2025-07-25
+246,Lorenzo da Costa,SP,Sao Paulo,assinatura,2025-06-26
+247,Aurora Monteiro,MG,Belo Horizonte,varejo,2025-12-29
+248,Kevin Moraes,SP,Sao Paulo,varejo,2025-10-24
+249,Calebe Teixeira,SP,Campinas,atacado,2025-11-18
+250,Davi Miguel Silva,SP,Sao Paulo,varejo,2025-03-19
+251,Sra. Bianca Sá,RJ,Niteroi,assinatura,2025-11-21
+252,Rodrigo Moraes,RJ,Petropolis,varejo,2025-02-20
+253,Maria Laura Fernandes,MG,Uberlandia,assinatura,2025-05-08
+254,João Vitor Rodrigues,RJ,Petropolis,assinatura,2025-06-17
+255,Cauê Alves,SP,Sao Paulo,varejo,2025-08-03
+256,Maria Alice Machado,SP,Santos,varejo,2025-06-06
+257,Benjamim Albuquerque,MG,Uberlandia,assinatura,2025-09-16
+258,Srta. Ester Cavalcanti,SP,Campinas,varejo,2025-05-03
+259,Eduardo Aparecida,SP,Campinas,assinatura,2025-02-19
+260,Ana Lívia Viana,SP,Santos,assinatura,2025-03-26
+261,Vinícius Melo,RJ,Petropolis,atacado,2025-06-24
+262,Jade Nogueira,MG,Uberlandia,assinatura,2025-11-20
+263,Bryan Brito,MG,Juiz de Fora,varejo,2025-12-17
+264,Pedro Henrique Ramos,MG,Uberlandia,assinatura,2025-11-12
+265,Brayan Oliveira,RJ,Rio de Janeiro,assinatura,2025-08-15
+266,Alana Ramos,RJ,Rio de Janeiro,assinatura,2025-05-30
+267,Maria Helena Gonçalves,SP,Sao Paulo,atacado,2025-08-02
+268,Dr. Anthony Novaes,RJ,Niteroi,assinatura,2025-11-03
+269,Noah Ramos,SP,Campinas,assinatura,2025-06-05
+270,Ravi Ramos,SP,Campinas,varejo,2025-02-01
+271,Sr. Carlos Eduardo da Paz,SP,Sao Paulo,atacado,2025-08-12
+272,André Dias,MG,Uberlandia,varejo,2025-05-04
+273,Raquel Novaes,SP,Sao Paulo,atacado,2026-02-04
+274,Arthur Pacheco,SP,Santos,assinatura,2025-11-15
+275,Lavínia Carvalho,SP,Sao Paulo,atacado,2025-12-27
+276,Emanuelly Nunes,MG,Belo Horizonte,assinatura,2025-12-15
+277,Srta. Stella Vieira,MG,Belo Horizonte,assinatura,2025-04-24
+278,Erick Garcia,MG,Uberlandia,atacado,2025-07-22
+279,Alana Montenegro,RJ,Rio de Janeiro,varejo,2025-06-30
+280,Bárbara Ribeiro,RJ,Rio de Janeiro,varejo,2026-02-24
+281,Carolina Oliveira,MG,Belo Horizonte,atacado,2025-07-12
+282,Sr. João Miguel Barros,MG,Belo Horizonte,varejo,2025-05-29
+283,Bernardo da Conceição,MG,Uberlandia,assinatura,2025-06-09
+284,Ana Carolina Viana,RJ,Rio de Janeiro,varejo,2025-11-28
+285,Dr. Ian Mendes,SP,Sao Paulo,varejo,2025-10-09
+286,José Miguel Correia,SP,Santos,assinatura,2025-09-21
+287,Paulo Rezende,SP,Sao Paulo,assinatura,2025-02-20
+288,Rodrigo Cavalcanti,SP,Sao Paulo,atacado,2026-01-08
+289,Melissa Viana,MG,Belo Horizonte,atacado,2025-02-26
+290,Ravy Peixoto,MG,Uberlandia,assinatura,2025-10-18
+291,Benjamin Vasconcelos,MG,Juiz de Fora,varejo,2025-09-09
+292,Arthur Miguel Fonseca,RJ,Niteroi,varejo,2025-08-07
+293,Srta. Ayla Novaes,MG,Uberlandia,atacado,2025-02-11
+294,Nicolas Montenegro,SP,Santos,assinatura,2025-12-22
+295,Isabelly Sá,MG,Uberlandia,varejo,2025-06-14
+296,Luiz Gustavo Moreira,MG,Belo Horizonte,atacado,2025-05-08
+297,João Felipe Cirino,SP,Santos,assinatura,2025-11-02
+298,Luiz Henrique Cassiano,SP,Sao Paulo,assinatura,2025-09-29
+299,Rebeca Cirino,MG,Belo Horizonte,varejo,2026-03-01
+300,Manuella Gonçalves,SP,Sao Paulo,assinatura,2025-04-20
+301,Mateus Pacheco,MG,Uberlandia,atacado,2025-04-15
+302,Gustavo Henrique Leão,MG,Uberlandia,assinatura,2025-10-06
+303,Isaac Novais,MG,Uberlandia,atacado,2025-10-11
+304,Dr. Ryan da Rosa,SP,Santos,assinatura,2025-03-02
+305,Lívia da Luz,RJ,Rio de Janeiro,varejo,2025-05-23
+306,Maria Duarte,MG,Juiz de Fora,varejo,2025-11-04
+307,Mariah Pires,MG,Belo Horizonte,atacado,2025-03-18
+308,Melina Vasconcelos,SP,Sao Paulo,atacado,2026-02-06
+309,Eloah Gonçalves,SP,Sao Paulo,assinatura,2025-04-23
+310,Sra. Luana da Conceição,SP,Santos,assinatura,2025-12-24
+311,Júlia Novaes,SP,Sao Paulo,assinatura,2025-10-28
+312,Caio Macedo,RJ,Niteroi,atacado,2025-11-02
+313,Sra. Pietra da Rosa,SP,Campinas,atacado,2025-12-06
+314,Mathias Garcia,MG,Juiz de Fora,assinatura,2025-07-15
+315,Catarina da Rocha,MG,Uberlandia,atacado,2025-02-22
+316,Alícia Cirino,RJ,Petropolis,atacado,2025-09-22
+317,Manuela Leão,MG,Juiz de Fora,atacado,2025-03-27
+318,Yago Melo,SP,Campinas,assinatura,2025-06-11
+319,Aylla Moreira,RJ,Niteroi,atacado,2025-07-23
+320,Letícia Costa,SP,Sao Paulo,assinatura,2025-02-25
+321,Isabelly Albuquerque,SP,Sao Paulo,atacado,2025-04-02
+322,Luiz Henrique Ramos,RJ,Niteroi,atacado,2025-11-06
+323,Maria Alice Silveira,MG,Belo Horizonte,varejo,2025-12-20
+324,Elisa Azevedo,SP,Campinas,atacado,2025-10-03
+325,Maria Clara Vasconcelos,MG,Belo Horizonte,varejo,2026-01-24
+326,Calebe Moreira,MG,Belo Horizonte,atacado,2025-05-04
+327,Maria Julia Ribeiro,RJ,Niteroi,atacado,2025-06-14
+328,Sr. Luiz Miguel Novais,RJ,Rio de Janeiro,assinatura,2025-01-28
+329,Aylla Brito,SP,Santos,varejo,2026-03-02
+330,Dra. Maria Alice Rocha,SP,Sao Paulo,atacado,2025-12-14
+331,Melina Fogaça,SP,Campinas,atacado,2025-07-18
+332,José Miguel Fonseca,RJ,Petropolis,assinatura,2026-02-07
+333,Heitor Dias,SP,Campinas,assinatura,2025-02-12
+334,Isabel da Cunha,RJ,Petropolis,atacado,2025-07-16
+335,Dr. Arthur Miguel Siqueira,RJ,Petropolis,assinatura,2025-09-08
+336,Dra. Alexia Porto,RJ,Rio de Janeiro,varejo,2025-02-16
+337,Dr. Pietro Sá,SP,Campinas,assinatura,2025-09-01
+338,Ana Julia Novaes,MG,Uberlandia,atacado,2026-03-01
+339,Gael Henrique Novais,SP,Campinas,varejo,2025-04-17
+340,Otávio Fonseca,RJ,Rio de Janeiro,atacado,2025-02-28
+341,Isabel Costa,MG,Belo Horizonte,assinatura,2025-06-16
+342,Milena Melo,MG,Juiz de Fora,atacado,2025-05-17
+343,Sr. Marcos Vinicius Pacheco,MG,Belo Horizonte,atacado,2025-03-21
+344,Sr. Bernardo Gomes,RJ,Niteroi,varejo,2025-10-04
+345,Francisco Costa,MG,Uberlandia,assinatura,2025-11-26
+346,Luiz Felipe Rodrigues,MG,Uberlandia,atacado,2025-09-06
+347,Matteo Ribeiro,MG,Juiz de Fora,assinatura,2025-06-11
+348,Gustavo Rezende,SP,Santos,atacado,2025-03-27
+349,Yasmin Silveira,MG,Belo Horizonte,varejo,2025-04-02
+350,Davi Lucca Cirino,RJ,Niteroi,assinatura,2025-05-25
+351,Olivia Silva,SP,Sao Paulo,varejo,2025-06-22
+352,Noah Câmara,RJ,Rio de Janeiro,atacado,2025-11-12
+353,Ana Cecília Pereira,RJ,Petropolis,varejo,2025-10-13
+354,Stella Nascimento,MG,Uberlandia,varejo,2025-09-04
+355,Eloah Lima,SP,Santos,atacado,2025-10-30
+356,Ísis Carvalho,SP,Sao Paulo,assinatura,2025-10-19
+357,Dra. Camila Borges,MG,Juiz de Fora,assinatura,2025-06-02
+358,Lívia Nunes,MG,Belo Horizonte,varejo,2025-08-10
+359,Bárbara Cardoso,MG,Uberlandia,assinatura,2025-06-23
+360,Renan Marques,RJ,Niteroi,assinatura,2025-09-24
+361,Sra. Ana Carolina Casa Grande,MG,Uberlandia,varejo,2026-02-19
+362,Emanuelly Marques,SP,Santos,assinatura,2025-12-25
+363,Olivia Carvalho,RJ,Petropolis,varejo,2025-10-02
+364,João Pedro Lima,MG,Uberlandia,atacado,2025-02-11
+365,João Vitor Correia,SP,Campinas,assinatura,2025-05-21
+366,Sr. Anthony Porto,RJ,Petropolis,atacado,2025-03-03
+367,Dra. Ana Cavalcanti,MG,Uberlandia,assinatura,2026-02-05
+368,Srta. Stephany da Rosa,SP,Santos,atacado,2025-03-28
+369,Vitor Cavalcante,SP,Sao Paulo,atacado,2025-12-19
+370,Maria Fernanda Machado,RJ,Petropolis,assinatura,2025-10-26
+371,Sarah Cassiano,MG,Belo Horizonte,assinatura,2025-10-26
+372,Raul Gomes,SP,Campinas,varejo,2025-06-24
+373,Luana Almeida,RJ,Rio de Janeiro,varejo,2026-01-19
+374,Clarice Castro,SP,Sao Paulo,atacado,2025-09-12
+375,Brayan das Neves,MG,Uberlandia,assinatura,2025-04-22
+376,Caio Lima,MG,Belo Horizonte,atacado,2025-12-09
+377,Calebe Marques,RJ,Rio de Janeiro,varejo,2025-05-09
+378,Dr. Luan Marques,MG,Uberlandia,assinatura,2025-10-29
+379,Nathan Silva,RJ,Petropolis,atacado,2025-11-16
+380,Yan Castro,RJ,Rio de Janeiro,varejo,2025-10-18
+381,Sr. Ryan Camargo,MG,Juiz de Fora,assinatura,2025-12-27
+382,Mateus Duarte,SP,Santos,varejo,2025-06-09
+383,Melissa Costa,RJ,Petropolis,atacado,2025-05-24
+384,Léo Novaes,MG,Uberlandia,assinatura,2025-09-14
+385,Mateus Lopes,RJ,Niteroi,varejo,2025-07-13
+386,Anthony Barbosa,RJ,Petropolis,atacado,2025-04-29
+387,Otávio Novaes,SP,Santos,varejo,2025-11-04
+388,Juliana Jesus,MG,Belo Horizonte,atacado,2025-06-02
+389,Dr. Ravi Lucca Moreira,RJ,Niteroi,varejo,2025-01-28
+390,Rafael Moraes,MG,Belo Horizonte,varejo,2025-12-09
+391,Eloá Oliveira,RJ,Rio de Janeiro,assinatura,2025-06-05
+392,João Guilherme da Cunha,RJ,Rio de Janeiro,assinatura,2025-04-13
+393,Manuela Barros,RJ,Rio de Janeiro,varejo,2026-01-15
+394,Luiz Felipe Aragão,RJ,Niteroi,atacado,2025-04-21
+395,Julia Casa Grande,RJ,Petropolis,varejo,2025-05-15
+396,Dr. Pedro Pimenta,RJ,Niteroi,assinatura,2026-01-08
+397,Fernando Dias,RJ,Petropolis,assinatura,2025-04-01
+398,Evelyn Andrade,SP,Sao Paulo,varejo,2025-10-22
+399,Brenda Sampaio,RJ,Niteroi,atacado,2025-03-29
+400,Ana Liz Garcia,SP,Sao Paulo,varejo,2025-06-16
+401,Cauê Casa Grande,RJ,Rio de Janeiro,varejo,2025-03-27
+402,Sra. Melissa Almeida,SP,Campinas,assinatura,2025-12-16
+403,Samuel Mendes,MG,Juiz de Fora,varejo,2025-04-30
+404,Ana Laura Pires,RJ,Petropolis,atacado,2025-03-19
+405,Mathias Caldeira,RJ,Rio de Janeiro,varejo,2025-09-17
+406,Isabella Mendonça,MG,Uberlandia,varejo,2025-07-01
+407,Dante Cunha,MG,Juiz de Fora,atacado,2025-04-08
+408,Augusto da Cruz,MG,Juiz de Fora,atacado,2025-05-09
+409,Sara Peixoto,RJ,Niteroi,varejo,2025-02-07
+410,Erick Farias,RJ,Niteroi,varejo,2025-04-28
+411,Marcos Vinicius Vasconcelos,MG,Belo Horizonte,atacado,2025-10-10
+412,Júlia Moreira,MG,Juiz de Fora,assinatura,2025-10-31
+413,Isabela Correia,RJ,Niteroi,assinatura,2025-03-26
+414,Clarice Rodrigues,MG,Uberlandia,atacado,2025-10-25
+415,Lívia Pimenta,RJ,Niteroi,atacado,2025-04-22
+416,Isabela Silveira,RJ,Petropolis,varejo,2025-09-03
+417,Noah Costa,RJ,Rio de Janeiro,assinatura,2025-03-05
+418,Davi Luiz Marques,RJ,Rio de Janeiro,assinatura,2025-05-07
+419,Mariah Cavalcante,MG,Juiz de Fora,varejo,2025-02-28
+420,Samuel Cunha,MG,Belo Horizonte,assinatura,2025-11-18
+421,André Leão,MG,Juiz de Fora,assinatura,2026-01-01
+422,Anthony Gabriel Sales,SP,Sao Paulo,atacado,2025-04-06
+423,Apollo Marques,SP,Santos,assinatura,2025-02-15
+424,Ana Beatriz da Rocha,SP,Campinas,atacado,2026-01-09
+425,Maria Clara Martins,RJ,Rio de Janeiro,atacado,2025-03-11
+426,Rhavi Sousa,MG,Belo Horizonte,assinatura,2025-04-12
+427,Rael Mendonça,MG,Belo Horizonte,assinatura,2025-02-25
+428,Felipe da Paz,SP,Santos,atacado,2025-07-23
+429,Vitor Hugo Cardoso,MG,Juiz de Fora,varejo,2025-11-16
+430,Dr. Ryan Pastor,SP,Santos,varejo,2025-07-05
+431,Laura Vargas,RJ,Niteroi,atacado,2025-11-22
+432,Sr. Enrico da Costa,RJ,Rio de Janeiro,atacado,2025-05-11
+433,Pietro Nogueira,RJ,Petropolis,varejo,2025-10-10
+434,Dr. Juan Melo,RJ,Petropolis,atacado,2026-02-27
+435,Murilo Pinto,MG,Uberlandia,assinatura,2025-08-12
+436,Vitor Gabriel Machado,MG,Uberlandia,varejo,2025-11-27
+437,Maria Isis Freitas,MG,Uberlandia,atacado,2025-08-01
+438,Mariana Siqueira,MG,Juiz de Fora,atacado,2025-10-21
+439,João Gabriel Leão,MG,Uberlandia,atacado,2025-06-17
+440,Dr. Henry Gabriel Alves,RJ,Rio de Janeiro,varejo,2025-06-04
+441,Dra. Isabelly Alves,MG,Belo Horizonte,atacado,2025-08-24
+442,Sr. Marcelo Moraes,MG,Belo Horizonte,atacado,2026-01-30
+443,Luiz Miguel Leão,RJ,Rio de Janeiro,atacado,2025-04-10
+444,Ísis Duarte,RJ,Rio de Janeiro,varejo,2026-01-26
+445,Marcelo Vasconcelos,SP,Campinas,atacado,2025-09-20
+446,Caroline Almeida,MG,Belo Horizonte,assinatura,2026-02-21
+447,Hellena Cardoso,SP,Sao Paulo,varejo,2025-06-26
+448,Marina Aparecida,RJ,Niteroi,atacado,2025-09-03
+449,Camila Pereira,SP,Sao Paulo,varejo,2025-05-13
+450,Dra. Isabella Montenegro,RJ,Niteroi,varejo,2025-12-11
+451,Olívia Fonseca,RJ,Niteroi,varejo,2025-11-01
+452,Nina Camargo,SP,Campinas,assinatura,2025-08-14
+453,Mirella Peixoto,RJ,Niteroi,varejo,2026-01-29
+454,Sra. Bella Gonçalves,SP,Sao Paulo,varejo,2025-04-12
+455,Lucca Costa,MG,Belo Horizonte,varejo,2025-06-03
+456,Dra. Maria Luiza Mendonça,SP,Campinas,atacado,2026-02-18
+457,Sr. Bernardo Monteiro,RJ,Petropolis,varejo,2025-12-16
+458,Dr. Samuel Montenegro,MG,Belo Horizonte,assinatura,2025-02-09
+459,Ana Carolina Andrade,SP,Santos,varejo,2025-11-16
+460,Dr. Renan Novais,SP,Santos,varejo,2025-09-17
+461,Augusto Cardoso,SP,Campinas,atacado,2025-08-28
+462,Isabela Ramos,RJ,Rio de Janeiro,varejo,2025-12-26
+463,Sra. Sophie Leão,MG,Uberlandia,varejo,2025-07-17
+464,Sr. Lucca Monteiro,SP,Sao Paulo,atacado,2025-08-27
+465,Benicio da Rosa,MG,Belo Horizonte,assinatura,2026-01-31
+466,Breno Rezende,MG,Belo Horizonte,assinatura,2025-09-04
+467,Emilly Almeida,RJ,Rio de Janeiro,assinatura,2025-11-10
+468,Luiz Otávio Martins,SP,Sao Paulo,atacado,2025-04-12
+469,Isaac Guerra,MG,Belo Horizonte,assinatura,2025-10-04
+470,Eduarda da Mata,SP,Sao Paulo,varejo,2025-05-07
+471,Maria Luísa Fonseca,MG,Belo Horizonte,varejo,2025-05-11
+472,Davi Vargas,MG,Uberlandia,atacado,2025-04-22
+473,Benjamin Mendonça,MG,Belo Horizonte,varejo,2025-09-13
+474,Antônio Ramos,MG,Belo Horizonte,assinatura,2026-02-11
+475,Srta. Yasmin da Costa,RJ,Rio de Janeiro,varejo,2025-11-23
+476,Dr. Nicolas Vieira,SP,Santos,atacado,2025-02-20
+477,Mariah Pereira,SP,Sao Paulo,varejo,2025-11-27
+478,Guilherme Pires,RJ,Niteroi,varejo,2025-02-23
+479,Srta. Joana Cavalcanti,SP,Santos,varejo,2025-05-14
+480,Ian Borges,MG,Uberlandia,assinatura,2025-06-05
+481,Eloá Nunes,RJ,Petropolis,varejo,2026-01-08
+482,João Pedro Souza,RJ,Niteroi,assinatura,2026-01-11
+483,João Vitor da Luz,SP,Sao Paulo,assinatura,2026-02-15
+484,Dr. Heitor Silva,SP,Santos,assinatura,2025-08-03
+485,Dra. Ana Clara Abreu,RJ,Rio de Janeiro,assinatura,2025-11-16
+486,Theodoro Monteiro,SP,Campinas,assinatura,2026-01-08
+487,Davi Lucas Monteiro,MG,Belo Horizonte,varejo,2025-06-20
+488,Sra. Clarice Novais,RJ,Niteroi,assinatura,2025-03-11
+489,Danilo Monteiro,RJ,Petropolis,assinatura,2025-07-03
+490,Fernando Cavalcante,RJ,Rio de Janeiro,atacado,2025-09-20
+491,Amanda da Paz,MG,Belo Horizonte,varejo,2025-09-20
+492,Mirella Pires,RJ,Niteroi,atacado,2026-01-17
+493,Dr. Lorenzo Araújo,SP,Santos,atacado,2025-05-29
+494,Maria Julia Vasconcelos,RJ,Niteroi,assinatura,2025-09-10
+495,Pietro Gomes,MG,Belo Horizonte,atacado,2025-06-07
+496,Luigi Martins,MG,Uberlandia,atacado,2025-10-03
+497,Sra. Isadora Moreira,MG,Belo Horizonte,atacado,2025-03-17
+498,José Fogaça,SP,Santos,atacado,2025-05-13
+499,Kaique Dias,MG,Juiz de Fora,varejo,2025-02-07
+500,Allana Abreu,RJ,Petropolis,assinatura,2025-10-11

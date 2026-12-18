@@ -1,6 +1,6 @@
 # O ranking de produtos mais vendidos saiu estranho
 
-**De:** Bianca, de Produto
+**De:** Bruno, de Produto
 
 > Pedi o ranking de **quantidade vendida** por produto e o resultado não bate com
 > o estoque: parece que ele está **contando pedidos**, não peças. Um produto que

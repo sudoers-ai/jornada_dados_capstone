@@ -1,6 +1,6 @@
 # Como resolver
 
-Percorra so os dias de `chamados.s2_reprocessar` e faca um `UPDATE` em cada um,
+Percorra só os dias de `chamados.s2_reprocessar` e faça um `UPDATE` em cada um,
 com a receita certa e a marca `recalculado_em`:
 
 ```python

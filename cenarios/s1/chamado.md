@@ -2,10 +2,10 @@
 
 **De:** Marina, do Marketing
 
-> Puxei a lista de clientes da camada de consumo e varios aparecem com **UF ou
-> segmento trocados** em relacao ao que o cadastro mostra hoje. Parece que a
-> plataforma esta pegando uma **versao antiga** do cliente. Os eventos de
-> cadastro chegam repetidos e fora de ordem. O script e o `chamados/s1.py`.
+> Puxei a lista de clientes da camada de consumo e vários aparecem com **UF ou
+> segmento trocados** em relação ao que o cadastro mostra hoje. Parece que a
+> plataforma está pegando uma **versão antiga** do cliente. Os eventos de
+> cadastro chegam repetidos e fora de ordem. O script é o `chamados/s1.py`.
 
 **Esta resolvido quando:** a tabela `chamados.s1` tem **uma linha por cliente**, com os dados do evento **mais recente** (o maior `evento_em`).
 

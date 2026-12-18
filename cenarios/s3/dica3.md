@@ -1,6 +1,6 @@
 # Como resolver
 
-Escreva uma funcao que aplica as 3 regras a um lote e devolve True/False:
+Escreva uma função que aplica as 3 regras a um lote e devolve True/False:
 
 ```python
 clientes = set(sql("SELECT cliente_id FROM chamados.s3_clientes")["cliente_id"])

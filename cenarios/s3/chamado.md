@@ -1,18 +1,18 @@
-# O dado ruim chegou ate a diretoria
+# O dado ruim chegou até a diretoria
 
 **De:** Teresa, diretora de Operacoes
 
 > Semana passada um lote de pedidos entrou **sujo** — com valor negativo e
-> cliente que nao existe — e foi parar num relatorio meu sem ninguem perceber.
-> Nao ha **verificacao de qualidade** entre a origem e a camada de consumo.
-> Monte um **portao**: antes de publicar, cada lote passa por testes de dados.
-> O script e o `chamados/s3.py`.
+> cliente que não existe — e foi parar num relatório meu sem ninguém perceber.
+> Não há **verificação de qualidade** entre a origem e a camada de consumo.
+> Monte um **portão**: antes de publicar, cada lote passa por testes de dados.
+> O script é o `chamados/s3.py`.
 
-**Esta resolvido quando:** a tabela `chamados.s3` tem, para cada lote, se ele **passa** no portao de qualidade. O lote bom (`s3_lote_bom`) e aprovado; os quatro lotes com defeito (nulo, duplicado, negativo, orfao) sao **barrados**.
+**Está resolvido quando:** a tabela `chamados.s3` tem, para cada lote, se ele **passa** no portão de qualidade. O lote bom (`s3_lote_bom`) é aprovado; os quatro lotes com defeito (nulo, duplicado, negativo, órfão) são **barrados**.
 
-## As regras do portao
+## As regras do portão
 
-Um lote so passa se **todas** valerem:
+Um lote só passa se **todas** valerem:
 - `pedido_id` sem nulo e **sem repetido** (chave);
 - `valor_total` sem nulo e **nunca negativo**;
 - `cliente_id` sempre existe em `chamados.s3_clientes`.

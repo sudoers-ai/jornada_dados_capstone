@@ -7,4 +7,4 @@ SELECT produto, count(*) AS linhas, sum(quantidade) AS pecas
 FROM chamados.j3_itens GROUP BY produto ORDER BY pecas DESC;
 ```
 
-`linhas` e `pecas` sao bem diferentes. O script usa `linhas`.
+`linhas` e `pecas` são bem diferentes. O script usa `linhas`.

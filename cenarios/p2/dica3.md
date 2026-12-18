@@ -1,6 +1,6 @@
 # Como resolver
 
-Nao junte com os itens para somar o total do pedido. Agregue no grao do pedido:
+Não junte com os itens para somar o total do pedido. Agregue no grão do pedido:
 
 ```sql
 SELECT cl.segmento, sum(p.valor_total)

@@ -1,6 +1,6 @@
 # Onde olhar
 
-Compare os dois numeros no `make psql`:
+Compare os dois números no `make psql`:
 
 ```sql
 SELECT count(*) FROM chamados.j2_entregas;   -- entregas

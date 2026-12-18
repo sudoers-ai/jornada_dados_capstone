@@ -22,7 +22,7 @@ O chamado monta os seus dados no schema chamados a partir da fonte (fonte/*.csv,
 iguais em qualquer maquina). A conferencia REFAZ a conta a partir desses dados:
 o chamado se resolve no pipeline/analise, nao mexendo na fonte.
 
-O repositorio nao sabe de moedas: o relogio e as moedas sao do app (Jornada).
+O repositorio nao sabe de tokens: o relogio e os tokens de conhecimento sao da Jornada.
 O estado fica em .cenarios.json (fora do git).
 """
 import datetime

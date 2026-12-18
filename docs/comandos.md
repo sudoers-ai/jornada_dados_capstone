@@ -37,7 +37,7 @@ veja [Preparando o Windows](./windows.md).
 ## Chamados do dia a dia
 
 Depois do contrato. Cada chamado é um problema real da plataforma, criado no seu
-ambiente. O repositório não sabe de moedas — isso é da Jornada.
+ambiente. O repositório não sabe de tokens — isso é da Jornada.
 
 | `make` | Para quê |
 |---|---|

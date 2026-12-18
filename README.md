@@ -1,5 +1,7 @@
 # 🏗️ Liga Sudoers — Capstone: Production-Ready AI Data Platform
 
+<!-- JORNADA_NOME: pendente -->
+
 > Parte da **Jornada de Dados**, Módulo 4 do MBA Data Engineering & AI Data
 > Platforms. Este é o **capstone de Engenharia de Dados**: um projeto em
 > **equipe**, com **contrato fechado** e **banca**.
@@ -180,7 +182,7 @@ como a equipe raciocina.
 
 ---
 
-## 📺 Vídeos de apoio
+## 📺 Recursos complementares
 
 Do canal da Sudoers, por parte do contrato. São opcionais.
 

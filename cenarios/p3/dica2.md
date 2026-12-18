@@ -1,6 +1,6 @@
-# O que esta errado
+# O que está errado
 
 O script faz `to_sql(..., if_exists='replace')`: apaga a tabela e recalcula os
-180 dias, marcando tudo como `incremental` e perdendo o historico. Numa carga
-incremental, o historico fica parado e so os dias **depois da marca d'agua**
-(o ultimo dia ja carregado) entram.
+180 dias, marcando tudo como `incremental` e perdendo o histórico. Numa carga
+incremental, o histórico fica parado e só os dias **depois da marca d'água**
+(o último dia já carregado) entram.

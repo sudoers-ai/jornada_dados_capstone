@@ -1,6 +1,6 @@
 # Como resolver
 
-Filtre os concluidos antes de somar. Na consulta, acrescente:
+Filtre os concluídos antes de somar. Na consulta, acrescente:
 
 ```sql
 WHERE p.status = 'concluido'

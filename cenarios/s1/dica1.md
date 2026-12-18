@@ -6,4 +6,4 @@ Pegue um cliente que mudou e veja os eventos em ordem:
 SELECT * FROM chamados.s1_eventos WHERE cliente_id = 15 ORDER BY evento_em;
 ```
 
-Ha mais de uma versao. O script esta ficando com a primeira (a mais antiga).
+Há mais de uma versão. O script está ficando com a primeira (a mais antiga).

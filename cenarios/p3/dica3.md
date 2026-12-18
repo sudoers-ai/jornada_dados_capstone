@@ -1,6 +1,6 @@
 # Como resolver
 
-Leia a marca d'agua e processe so os dias novos, acrescentando (`append`):
+Leia a marca d'água e processe só os dias novos, acrescentando (`append`):
 
 ```python
 marca = sql("SELECT max(dia) AS m FROM chamados.p3")["m"][0]

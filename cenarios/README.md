@@ -1,64 +1,67 @@
-# 🚨 Os chamados do dia a dia: como sao feitos
+# 🚨 Os chamados do dia a dia: como são feitos
 
 > ⬅️ [README principal](../README.md)
 
-Para quem **mantem** o repositorio. A equipe usa so os comandos do README e do
+Para quem **mantém** o repositório. A equipe usa só os comandos do README e do
 [docs/comandos.md](../docs/comandos.md).
 
-Depois do contrato, e assim que o dia a dia de uma plataforma de dados aparece:
-alguem relata um problema — o painel nao bate, a carga dobrou, o dado veio sujo —
+Depois do contrato, é assim que o dia a dia de uma plataforma de dados aparece:
+alguém relata um problema — o painel não bate, a carga dobrou, o dado veio sujo —
 sem dizer a causa. Os chamados exercitam, em pequeno, o que o capstone cobra no
-grande: camada de consumo correta, carga idempotente e incremental, deduplicacao,
-reprocessamento por periodo e testes de dados.
+grande: camada de consumo correta, carga idempotente e incremental, deduplicação,
+reprocessamento por período e testes de dados.
 
-## Um chamado e uma pasta
+## Um chamado é uma pasta
 
-| Arquivo | O que e |
+| Arquivo | O que é |
 |---|---|
-| `chamado.md` | o pedido: `# Titulo`, `**De:** quem pediu`, o "resolvido quando" e o passo a passo |
-| `dica1.md` a `dica3.md` | onde olhar, o que esta errado, como resolver |
+| `chamado.md` | o pedido: `# Título`, `**De:** quem pediu`, o "resolvido quando" e o passo a passo |
+| `dica1.md` a `dica3.md` | onde olhar, o que está errado, como resolver |
 | `modelo.py` | o arquivo da equipe, com o defeito: o `make cenario` copia para `chamados/<c>.py` |
 | `cenario.py` | `abrir()`, `desfazer()` e `conferir(aberto_em)`, que devolve `[(ok, texto)]` |
 
-O motor e `liga/cenarios.py` (Python, no container da plataforma), o mesmo desenho
-do `jornada_dados_ds_storytelling` e do `jornada_dados_ml`. Um pre-requisito que
+O motor é `liga/cenarios.py` (Python, no container da plataforma), o mesmo desenho
+do `jornada_dados_ds_storytelling` e do `jornada_dados_ml`. Um pré-requisito que
 falta vira `Recusa("o que fazer")`. O estado fica em `.cenarios.json` e `chamados/`,
 os dois fora do git. Os dados de cada chamado ficam no schema `chamados` do banco.
 
 ## As regras
 
-* **Nenhum atalho resolve.** O `make conferir` da entrega, o `make gabarito` e o `make subir` nao fecham chamado.
-* **So vale com o chamado aberto:** o `conferir` recebe a hora em que o chamado abriu.
-* **A conferencia refaz a conta** a partir dos dados do schema `chamados`, montados da fonte (`fonte/*.csv`, iguais em qualquer maquina). Cada chamado confere que a sua fonte continua intacta: o chamado se resolve no pipeline/analise, nao apagando dados.
-* **A ultima linha diz o que falta**, em portugues: e ela que a Jornada mostra.
-* **O repositorio nao sabe de moedas.** O relogio, o preco das dicas e as moedas sao da Jornada.
-* **Sem solucao aqui:** o repositorio e publico. As solucoes ficam num lugar privado.
+* **Nenhum atalho resolve.** O `make conferir` da entrega, o `make gabarito` e o `make subir` não fecham chamado.
+* **Só vale com o chamado aberto:** o `conferir` recebe a hora em que o chamado abriu.
+* **A conferência refaz a conta** a partir dos dados do schema `chamados`, montados da fonte (`fonte/*.csv`, iguais em qualquer máquina). Cada chamado confere que a sua fonte continua intacta: o chamado se resolve no pipeline/análise, não apagando dados.
+* **A última linha diz o que falta**, em português: é ela que a Jornada mostra.
+* **O repositório não sabe de tokens.** O relógio, o preço das dicas e os tokens de conhecimento são da Jornada.
+* **Sem solução aqui:** o repositório é público. As soluções ficam num lugar privado.
 
 ## Os nove chamados
 
-### 🟢 Junior
+A causa de cada chamado e a solução ficam fora deste repositório (lugar privado).
+Aqui vai só o código, o título e quem pediu.
 
-| | O chamado | O defeito | Resolvido quando |
-|---|---|---|---|
-| `j1` | "A receita do painel nao bate com a do financeiro" | a soma por UF inclui pedidos cancelados | a receita por UF conta so os concluidos |
-| `j2` | "A taxa de atraso esta baixa demais" | o denominador sao todos os pedidos, nao as entregas | a taxa por UF e atrasadas / entregas da UF |
-| `j3` | "O ranking de produtos saiu estranho" | conta linhas de item em vez de somar a quantidade | a quantidade por produto e a soma de `quantidade` |
+### 🟢 Júnior
+
+| | O chamado | Quem pediu |
+|---|---|---|
+| `j1` | "A receita do painel não bate com a do financeiro" | Rafaela, do Financeiro |
+| `j2` | "A taxa de atraso está baixa demais" | Caio, de Operações |
+| `j3` | "O ranking de produtos saiu estranho" | Bianca, de Produto |
 
 ### 🟡 Pleno
 
-| | O chamado | O defeito | Resolvido quando |
-|---|---|---|---|
-| `p1` | "A carga rodou duas vezes e o faturamento dobrou" | a ingestao nao e idempotente (pedidos repetidos) | a receita por canal usa cada pedido uma vez |
-| `p2` | "O faturamento por segmento esta inflado" | juntar com itens multiplica o valor do pedido (fan-out) | a receita por segmento soma cada pedido uma vez |
-| `p3` | "A carga reprocessa 180 dias toda noite" | o modelo refaz tudo em vez de so o que e novo | so os dias novos entram, e o total bate com o completo |
+| | O chamado | Quem pediu |
+|---|---|---|
+| `p1` | "A carga rodou duas vezes e o faturamento dobrou" | Diego, da Engenharia de Dados |
+| `p2` | "O faturamento por segmento está inflado" | Rafaela, do Financeiro |
+| `p3` | "A carga reprocessa 180 dias toda noite" | Diego, da Engenharia de Dados |
 
-### 🔴 Senior
+### 🔴 Sênior
 
-| | O chamado | O defeito | Resolvido quando |
-|---|---|---|---|
-| `s1` | "O mesmo cliente aparece com dados diferentes" | eventos de cadastro repetidos e fora de ordem | ha uma linha por cliente, com o ultimo valor |
-| `s2` | "Reprocessar so os 3 dias que vieram errados" | falta um reprocessamento por periodo | os 3 dias batem, e os outros nao sao tocados |
-| `s3` | "O dado ruim chegou a diretoria" | nao ha verificacao de qualidade entre as camadas | os testes da equipe aprovam o lote bom e barram os ruins |
+| | O chamado | Quem pediu |
+|---|---|---|
+| `s1` | "O mesmo cliente aparece com dados diferentes" | Marina, do Marketing |
+| `s2` | "Reprocessar só os 3 dias que vieram errados" | Diego, da Engenharia de Dados |
+| `s3` | "O dado ruim chegou à diretoria" | Teresa, diretora de Operações |
 
 ## Testar
 

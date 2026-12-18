@@ -1,5 +1,5 @@
-# O que esta errado
+# O que está errado
 
-So pedidos **concluidos** viram entrega. Ao dividir as atrasadas pelo numero de
+Só pedidos **concluídos** viram entrega. Ao dividir as atrasadas pelo número de
 **pedidos** da UF (que inclui os cancelados, sem entrega), o denominador fica
-grande demais e a taxa cai. O denominador certo e o numero de **entregas** da UF.
+grande demais e a taxa cai. O denominador certo é o número de **entregas** da UF.

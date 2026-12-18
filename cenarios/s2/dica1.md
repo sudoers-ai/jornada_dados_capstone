@@ -1,10 +1,10 @@
 # Onde olhar
 
-Veja quais dias reprocessar e como eles estao hoje:
+Veja quais dias reprocessar e como eles estão hoje:
 
 ```sql
 SELECT dia FROM chamados.s2_reprocessar;
 SELECT s.* FROM chamados.s2 s JOIN chamados.s2_reprocessar m USING (dia);
 ```
 
-Esses 3 dias estao pela metade e com `recalculado_em` vazio.
+Esses 3 dias estão pela metade e com `recalculado_em` vazio.

@@ -2,11 +2,11 @@
 
 **De:** Bianca, de Produto
 
-> Pedi o ranking de **quantidade vendida** por produto e o resultado nao bate com
-> o estoque: parece que ele esta **contando pedidos**, nao pecas. Um produto que
-> sai de 3 em 3 deveria aparecer bem mais alto. O script e o `chamados/j3.py`.
+> Pedi o ranking de **quantidade vendida** por produto e o resultado não bate com
+> o estoque: parece que ele está **contando pedidos**, não peças. Um produto que
+> sai de 3 em 3 deveria aparecer bem mais alto. O script é o `chamados/j3.py`.
 
-**Esta resolvido quando:** a tabela `chamados.j3` tem, por produto, a **quantidade de pecas vendidas** (a soma de `quantidade`), e nao o numero de linhas de item.
+**Está resolvido quando:** a tabela `chamados.j3` tem, por produto, a **quantidade de peças vendidas** (a soma de `quantidade`), e não o número de linhas de item.
 
 ## Como resolver
 

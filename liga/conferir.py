@@ -333,7 +333,7 @@ def conferir(parte=None):
 
 def main(argv):
     parte = None
-    if argv:
+    if argv and argv[0]:
         try:
             parte = int(argv[0])
             assert 1 <= parte <= 8

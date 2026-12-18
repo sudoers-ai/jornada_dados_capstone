@@ -35,7 +35,7 @@ LIGA_DB_NAME       := plataforma
 LIGA_CMD_CONFERIR  := bash scripts/conferir_momento.sh
 include liga.mk
 
-.PHONY: ajuda verificar subir status derruba limpar logs consertar diagnostico \
+.PHONY: guarda-apagar ajuda verificar subir status derruba limpar logs consertar diagnostico \
         conferir progresso gabarito psql plataforma testar-trilha testar-docs \
         rodar cenario dica cenarios testar-cenarios testar-sem-solucao testar-com-solucao
 
@@ -114,7 +114,15 @@ testar-docs: ## (manutencao) links, comandos make e as 8 partes batem; e a senti
 	@python3 checar_familia.py
 	@$(MAKE) --no-print-directory conferir-videos
 
-testar-sem-solucao: ## (CI) a entrega vazia reprova, os chamados reprovam sem solucao, e os docs batem
+# Guarda: a prova publica apaga e refaz o seu trabalho (chamados/) para testar do zero.
+# So roda no CI (CI=true) ou com SIM=1; sem isso explica e sai sem apagar nada.
+guarda-apagar:
+	@if [ "$${CI:-}" = "true" ] || [ "$(SIM)" = "1" ]; then exit 0; fi; \
+	  echo "Esta prova apaga e refaz chamados/."; \
+	  echo "Nada foi apagado. Rode só numa cópia de teste, com SIM=1 (make testar-sem-solucao SIM=1)."; \
+	  exit 1
+
+testar-sem-solucao: guarda-apagar ## (CI) a entrega vazia reprova, os chamados reprovam sem solucao, e os docs batem
 	@$(MAKE) --no-print-directory testar-docs
 	$(DC) up -d
 	@bash scripts/esperar.sh
@@ -126,6 +134,7 @@ testar-sem-solucao: ## (CI) a entrega vazia reprova, os chamados reprovam sem so
 
 testar-com-solucao: ## (provas privadas) aplica SOLUCOES= e confere que aprovam e as erradas reprovam
 	@test -n "$(SOLUCOES)" || (echo "uso: make testar-com-solucao SOLUCOES=/caminho" && exit 1)
+	@test -d "$(SOLUCOES)" || { echo "A pasta de soluções não existe: $(SOLUCOES)"; exit 1; }
 	$(DC) up -d
 	@bash scripts/esperar.sh
 	@python3 tests/testar_trilha.py --solucoes "$(SOLUCOES)"

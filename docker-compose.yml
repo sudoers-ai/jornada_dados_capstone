@@ -16,7 +16,7 @@ name: ${COMPOSE_PROJECT_NAME:-jornada_dados_capstone}
 services:
 
   liga-dados:
-    image: ghcr.io/sudoers-ai/liga-dados:${MOMENTO}
+    image: ghcr.io/sudoers-ai/liga-dados:${MOMENTO:-v1-padrao-2026-09}
     container_name: ${COMPOSE_PROJECT_NAME:-jornada_dados_capstone}_dados
     # popula o volume 'momento' com o conteudo da imagem e encerra
     command: ["true"]
@@ -35,7 +35,7 @@ services:
       POSTGRES_USER: sudoers
       POSTGRES_PASSWORD: password
       POSTGRES_DB: plataforma
-      LIGA_MOMENTO: ${MOMENTO}
+      LIGA_MOMENTO: ${MOMENTO:-v1-padrao-2026-09}
     ports:
       - "127.0.0.1:${PORTA_POSTGRES:-9841}:5432"
     volumes:
@@ -50,7 +50,7 @@ services:
     networks: [plataforma_net]
 
   plataforma:
-    image: ghcr.io/sudoers-ai/liga-base:${FAMILIA}
+    image: ghcr.io/sudoers-ai/liga-base:${FAMILIA:-2027.1}
     container_name: ${COMPOSE_PROJECT_NAME:-jornada_dados_capstone}_plataforma
     # roda com o SEU usuario: os arquivos que a equipe salvar continuam seus
     user: "${UID:-1000}:${GID:-1000}"
@@ -61,7 +61,7 @@ services:
       PGPASSWORD: password
       PGDATABASE: plataforma
       PYTHONPATH: /app
-      MOMENTO: ${MOMENTO}
+      MOMENTO: ${MOMENTO:-v1-padrao-2026-09}
     volumes:
       - ./:/app
       - momento:/momento:ro

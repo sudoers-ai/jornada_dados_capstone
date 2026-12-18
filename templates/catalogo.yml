@@ -1,0 +1,9 @@
+# O catalogo: cada dataset da plataforma, com dono e classificacao.
+# entrega/governanca/catalogo.yml
+
+datasets:
+  - nome: plataforma_gold.gold_exemplo
+    descricao: o que esta tabela entrega e para quem
+    dono: equipe-de-dados
+    classificacao: interno        # publico | interno | restrito | sensivel
+    campos_sensiveis: []          # ex.: [cpf, email]

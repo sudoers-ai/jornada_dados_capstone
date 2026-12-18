@@ -1,0 +1,21 @@
+# Contrato de uma tabela da camada de consumo (schema plataforma_gold).
+# Um arquivo por tabela, em entrega/contratos/<tabela>.yml.
+# A conferencia compara ESTE contrato com a tabela que o pipeline produz.
+
+tabela: gold_exemplo          # nome da tabela em plataforma_gold
+grao: "uma linha por ..."     # o que e uma linha (texto livre, obrigatorio)
+
+colunas:
+  - nome: chave
+    tipo: integer
+    descricao: identificador da linha
+  - nome: valor
+    tipo: numeric
+    descricao: metrica de negocio
+
+regras:
+  min_linhas: 1               # a tabela precisa ter ao menos N linhas
+  chave_unica: chave          # sem valores repetidos (pode ser lista: [a, b])
+  nao_nulo:                   # estas colunas nao podem ter nulos
+    - chave
+    - valor

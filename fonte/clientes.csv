@@ -1,0 +1,201 @@
+cliente_id,nome,uf,cidade,segmento,criado_em
+1,Cliente 001,RJ,Niteroi,varejo,2026-02-13
+2,Cliente 002,RJ,Petropolis,varejo,2026-02-07
+3,Cliente 003,RJ,Petropolis,varejo,2025-11-22
+4,Cliente 004,RJ,Petropolis,varejo,2025-04-07
+5,Cliente 005,SP,Santos,assinatura,2025-12-17
+6,Cliente 006,MG,Belo Horizonte,assinatura,2025-07-06
+7,Cliente 007,MG,Uberlandia,atacado,2025-01-31
+8,Cliente 008,SP,Santos,atacado,2026-01-10
+9,Cliente 009,SP,Sao Paulo,assinatura,2026-02-25
+10,Cliente 010,SP,Sao Paulo,assinatura,2026-01-22
+11,Cliente 011,RJ,Niteroi,varejo,2026-01-19
+12,Cliente 012,SP,Santos,varejo,2026-02-01
+13,Cliente 013,SP,Santos,assinatura,2026-02-10
+14,Cliente 014,MG,Belo Horizonte,atacado,2025-04-23
+15,Cliente 015,MG,Uberlandia,atacado,2025-11-18
+16,Cliente 016,MG,Uberlandia,assinatura,2025-10-04
+17,Cliente 017,SP,Campinas,atacado,2025-12-11
+18,Cliente 018,MG,Juiz de Fora,varejo,2025-07-31
+19,Cliente 019,SP,Santos,assinatura,2025-03-23
+20,Cliente 020,RJ,Niteroi,assinatura,2025-08-26
+21,Cliente 021,RJ,Petropolis,varejo,2025-10-20
+22,Cliente 022,SP,Campinas,atacado,2025-07-20
+23,Cliente 023,RJ,Petropolis,atacado,2025-03-10
+24,Cliente 024,RJ,Petropolis,varejo,2025-04-16
+25,Cliente 025,RJ,Rio de Janeiro,assinatura,2025-01-28
+26,Cliente 026,SP,Santos,atacado,2025-03-07
+27,Cliente 027,RJ,Petropolis,assinatura,2025-05-02
+28,Cliente 028,RJ,Rio de Janeiro,varejo,2025-08-20
+29,Cliente 029,RJ,Petropolis,atacado,2025-09-16
+30,Cliente 030,RJ,Rio de Janeiro,atacado,2025-08-30
+31,Cliente 031,SP,Campinas,atacado,2025-02-10
+32,Cliente 032,MG,Uberlandia,assinatura,2025-05-29
+33,Cliente 033,MG,Belo Horizonte,assinatura,2025-09-27
+34,Cliente 034,RJ,Niteroi,atacado,2025-11-29
+35,Cliente 035,MG,Juiz de Fora,varejo,2025-05-29
+36,Cliente 036,RJ,Petropolis,assinatura,2026-01-18
+37,Cliente 037,RJ,Petropolis,varejo,2025-07-24
+38,Cliente 038,RJ,Niteroi,varejo,2025-03-06
+39,Cliente 039,MG,Uberlandia,atacado,2026-02-08
+40,Cliente 040,SP,Santos,atacado,2025-05-06
+41,Cliente 041,MG,Juiz de Fora,assinatura,2025-03-02
+42,Cliente 042,MG,Belo Horizonte,atacado,2025-08-21
+43,Cliente 043,SP,Santos,assinatura,2025-06-08
+44,Cliente 044,SP,Sao Paulo,varejo,2025-09-14
+45,Cliente 045,MG,Uberlandia,assinatura,2026-01-05
+46,Cliente 046,RJ,Petropolis,assinatura,2025-08-29
+47,Cliente 047,MG,Belo Horizonte,assinatura,2025-10-15
+48,Cliente 048,SP,Campinas,varejo,2025-07-28
+49,Cliente 049,RJ,Rio de Janeiro,varejo,2025-01-28
+50,Cliente 050,MG,Juiz de Fora,assinatura,2025-04-17
+51,Cliente 051,SP,Santos,assinatura,2025-03-25
+52,Cliente 052,MG,Uberlandia,assinatura,2025-10-15
+53,Cliente 053,RJ,Niteroi,assinatura,2025-10-16
+54,Cliente 054,RJ,Rio de Janeiro,varejo,2025-10-06
+55,Cliente 055,MG,Juiz de Fora,assinatura,2025-12-15
+56,Cliente 056,SP,Campinas,atacado,2025-07-20
+57,Cliente 057,SP,Santos,assinatura,2025-12-19
+58,Cliente 058,SP,Sao Paulo,assinatura,2025-11-28
+59,Cliente 059,MG,Juiz de Fora,assinatura,2025-07-23
+60,Cliente 060,SP,Campinas,varejo,2025-07-04
+61,Cliente 061,MG,Uberlandia,atacado,2025-12-29
+62,Cliente 062,SP,Campinas,varejo,2025-11-12
+63,Cliente 063,SP,Santos,assinatura,2025-10-07
+64,Cliente 064,RJ,Niteroi,varejo,2025-09-29
+65,Cliente 065,MG,Uberlandia,atacado,2025-06-14
+66,Cliente 066,MG,Juiz de Fora,assinatura,2025-10-22
+67,Cliente 067,RJ,Rio de Janeiro,varejo,2025-07-30
+68,Cliente 068,SP,Santos,atacado,2025-11-11
+69,Cliente 069,RJ,Petropolis,atacado,2025-07-14
+70,Cliente 070,RJ,Petropolis,assinatura,2025-10-10
+71,Cliente 071,SP,Santos,varejo,2025-07-03
+72,Cliente 072,MG,Belo Horizonte,varejo,2025-07-01
+73,Cliente 073,RJ,Petropolis,varejo,2025-08-12
+74,Cliente 074,SP,Santos,assinatura,2026-02-26
+75,Cliente 075,SP,Campinas,atacado,2025-03-27
+76,Cliente 076,SP,Campinas,assinatura,2025-02-13
+77,Cliente 077,MG,Juiz de Fora,atacado,2025-03-08
+78,Cliente 078,SP,Campinas,atacado,2025-08-03
+79,Cliente 079,RJ,Petropolis,atacado,2025-03-23
+80,Cliente 080,RJ,Petropolis,atacado,2025-03-24
+81,Cliente 081,SP,Sao Paulo,varejo,2025-06-20
+82,Cliente 082,SP,Campinas,varejo,2025-05-29
+83,Cliente 083,MG,Juiz de Fora,atacado,2025-11-06
+84,Cliente 084,MG,Belo Horizonte,assinatura,2025-06-06
+85,Cliente 085,RJ,Niteroi,varejo,2025-11-07
+86,Cliente 086,RJ,Rio de Janeiro,assinatura,2025-07-29
+87,Cliente 087,MG,Belo Horizonte,atacado,2025-11-21
+88,Cliente 088,RJ,Petropolis,varejo,2025-04-15
+89,Cliente 089,SP,Santos,varejo,2025-12-01
+90,Cliente 090,RJ,Petropolis,varejo,2025-12-18
+91,Cliente 091,MG,Juiz de Fora,assinatura,2025-02-04
+92,Cliente 092,RJ,Rio de Janeiro,varejo,2025-11-20
+93,Cliente 093,SP,Sao Paulo,assinatura,2025-08-10
+94,Cliente 094,RJ,Niteroi,assinatura,2025-08-13
+95,Cliente 095,SP,Sao Paulo,atacado,2025-09-25
+96,Cliente 096,RJ,Petropolis,atacado,2026-01-10
+97,Cliente 097,SP,Campinas,assinatura,2025-07-31
+98,Cliente 098,RJ,Rio de Janeiro,varejo,2026-02-11
+99,Cliente 099,MG,Uberlandia,assinatura,2025-04-06
+100,Cliente 100,SP,Santos,assinatura,2025-12-03
+101,Cliente 101,MG,Belo Horizonte,atacado,2025-09-27
+102,Cliente 102,RJ,Niteroi,varejo,2026-01-18
+103,Cliente 103,MG,Uberlandia,assinatura,2025-09-16
+104,Cliente 104,MG,Belo Horizonte,assinatura,2025-04-30
+105,Cliente 105,SP,Sao Paulo,atacado,2025-03-13
+106,Cliente 106,MG,Juiz de Fora,atacado,2026-02-08
+107,Cliente 107,SP,Santos,atacado,2025-12-13
+108,Cliente 108,MG,Belo Horizonte,atacado,2025-08-29
+109,Cliente 109,RJ,Petropolis,varejo,2025-02-24
+110,Cliente 110,MG,Juiz de Fora,assinatura,2025-07-05
+111,Cliente 111,MG,Juiz de Fora,varejo,2025-08-01
+112,Cliente 112,MG,Belo Horizonte,assinatura,2025-05-14
+113,Cliente 113,SP,Campinas,assinatura,2025-11-28
+114,Cliente 114,SP,Santos,assinatura,2026-03-01
+115,Cliente 115,MG,Uberlandia,atacado,2025-09-17
+116,Cliente 116,SP,Santos,atacado,2025-02-20
+117,Cliente 117,SP,Campinas,atacado,2025-06-12
+118,Cliente 118,MG,Belo Horizonte,atacado,2025-11-07
+119,Cliente 119,RJ,Rio de Janeiro,atacado,2025-10-07
+120,Cliente 120,MG,Uberlandia,assinatura,2026-02-18
+121,Cliente 121,SP,Santos,varejo,2025-09-21
+122,Cliente 122,MG,Uberlandia,varejo,2025-08-03
+123,Cliente 123,SP,Campinas,varejo,2026-02-20
+124,Cliente 124,MG,Uberlandia,atacado,2025-12-30
+125,Cliente 125,MG,Juiz de Fora,varejo,2025-03-04
+126,Cliente 126,RJ,Petropolis,atacado,2025-12-30
+127,Cliente 127,SP,Santos,varejo,2025-05-09
+128,Cliente 128,RJ,Niteroi,atacado,2025-11-08
+129,Cliente 129,SP,Santos,atacado,2025-10-06
+130,Cliente 130,SP,Santos,assinatura,2025-03-12
+131,Cliente 131,RJ,Petropolis,varejo,2026-03-02
+132,Cliente 132,SP,Santos,varejo,2025-08-14
+133,Cliente 133,RJ,Rio de Janeiro,assinatura,2026-01-21
+134,Cliente 134,SP,Santos,varejo,2025-08-03
+135,Cliente 135,RJ,Niteroi,atacado,2025-05-28
+136,Cliente 136,MG,Juiz de Fora,varejo,2026-01-18
+137,Cliente 137,SP,Sao Paulo,assinatura,2025-12-23
+138,Cliente 138,MG,Uberlandia,assinatura,2025-08-03
+139,Cliente 139,SP,Santos,atacado,2025-10-23
+140,Cliente 140,MG,Juiz de Fora,atacado,2025-02-25
+141,Cliente 141,SP,Campinas,atacado,2025-06-26
+142,Cliente 142,RJ,Petropolis,atacado,2025-07-03
+143,Cliente 143,SP,Campinas,assinatura,2026-01-19
+144,Cliente 144,SP,Sao Paulo,varejo,2025-04-12
+145,Cliente 145,MG,Juiz de Fora,assinatura,2025-08-14
+146,Cliente 146,RJ,Niteroi,assinatura,2026-02-16
+147,Cliente 147,MG,Uberlandia,assinatura,2025-02-08
+148,Cliente 148,RJ,Niteroi,assinatura,2025-09-05
+149,Cliente 149,SP,Campinas,assinatura,2025-03-26
+150,Cliente 150,RJ,Rio de Janeiro,varejo,2025-08-10
+151,Cliente 151,SP,Campinas,atacado,2025-09-27
+152,Cliente 152,RJ,Petropolis,varejo,2025-05-17
+153,Cliente 153,MG,Uberlandia,atacado,2026-01-13
+154,Cliente 154,SP,Sao Paulo,atacado,2025-09-22
+155,Cliente 155,RJ,Niteroi,atacado,2025-11-15
+156,Cliente 156,MG,Uberlandia,assinatura,2025-02-24
+157,Cliente 157,SP,Sao Paulo,assinatura,2025-03-17
+158,Cliente 158,SP,Santos,atacado,2026-02-15
+159,Cliente 159,RJ,Rio de Janeiro,assinatura,2025-05-20
+160,Cliente 160,RJ,Petropolis,varejo,2025-08-08
+161,Cliente 161,RJ,Niteroi,varejo,2025-05-27
+162,Cliente 162,RJ,Petropolis,assinatura,2025-07-21
+163,Cliente 163,RJ,Niteroi,assinatura,2025-06-02
+164,Cliente 164,SP,Santos,varejo,2025-09-02
+165,Cliente 165,MG,Juiz de Fora,atacado,2025-07-13
+166,Cliente 166,SP,Campinas,varejo,2025-12-27
+167,Cliente 167,SP,Sao Paulo,varejo,2026-02-04
+168,Cliente 168,SP,Sao Paulo,atacado,2025-05-02
+169,Cliente 169,SP,Santos,assinatura,2025-10-30
+170,Cliente 170,SP,Campinas,atacado,2026-01-11
+171,Cliente 171,RJ,Rio de Janeiro,varejo,2025-10-12
+172,Cliente 172,SP,Campinas,varejo,2025-05-21
+173,Cliente 173,RJ,Niteroi,assinatura,2025-09-16
+174,Cliente 174,SP,Sao Paulo,assinatura,2025-05-30
+175,Cliente 175,MG,Uberlandia,varejo,2025-12-30
+176,Cliente 176,MG,Uberlandia,varejo,2025-10-24
+177,Cliente 177,SP,Sao Paulo,atacado,2026-01-05
+178,Cliente 178,MG,Juiz de Fora,varejo,2025-07-24
+179,Cliente 179,MG,Belo Horizonte,atacado,2025-10-08
+180,Cliente 180,SP,Sao Paulo,atacado,2025-08-28
+181,Cliente 181,SP,Campinas,atacado,2025-06-04
+182,Cliente 182,SP,Campinas,atacado,2025-09-27
+183,Cliente 183,RJ,Petropolis,varejo,2026-02-05
+184,Cliente 184,SP,Sao Paulo,atacado,2025-08-21
+185,Cliente 185,SP,Sao Paulo,atacado,2025-11-18
+186,Cliente 186,RJ,Rio de Janeiro,atacado,2026-02-27
+187,Cliente 187,MG,Juiz de Fora,atacado,2025-06-30
+188,Cliente 188,SP,Sao Paulo,atacado,2025-03-09
+189,Cliente 189,SP,Sao Paulo,atacado,2025-08-03
+190,Cliente 190,SP,Sao Paulo,varejo,2025-06-10
+191,Cliente 191,MG,Uberlandia,varejo,2025-08-01
+192,Cliente 192,SP,Sao Paulo,atacado,2025-01-29
+193,Cliente 193,MG,Uberlandia,atacado,2025-09-04
+194,Cliente 194,MG,Juiz de Fora,atacado,2025-12-21
+195,Cliente 195,SP,Campinas,atacado,2025-06-24
+196,Cliente 196,SP,Sao Paulo,atacado,2025-05-08
+197,Cliente 197,RJ,Petropolis,atacado,2025-09-13
+198,Cliente 198,SP,Santos,atacado,2025-11-19
+199,Cliente 199,RJ,Niteroi,atacado,2026-01-15
+200,Cliente 200,SP,Sao Paulo,atacado,2025-11-22

@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+saida/
+
+# a entrega da equipe: cada um faz a sua; o repo so traz o esqueleto em entrega/README.md
+entrega/*
+!entrega/README.md

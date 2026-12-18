@@ -1,0 +1,16 @@
+# A orquestracao do pipeline: os passos, na ordem, e de quem cada um depende.
+# entrega/orquestracao/fluxo.yml
+
+passos:
+  - nome: ingestao
+    descricao: le a fonte e grava a camada bronze
+    depende_de: []
+  - nome: transformacao
+    descricao: bronze -> silver (limpeza e padronizacao)
+    depende_de: [ingestao]
+  - nome: consumo
+    descricao: silver -> gold (as tabelas do contrato)
+    depende_de: [transformacao]
+  - nome: evidencias
+    descricao: grava o manifesto com as contagens e os SLOs
+    depende_de: [consumo]

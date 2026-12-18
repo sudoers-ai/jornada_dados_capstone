@@ -1,0 +1,10 @@
+# A linhagem: de onde cada tabela vem.
+# entrega/governanca/linhagem.yml
+
+linhagem:
+  - origem: fonte/pedidos.csv
+    destino: bronze.pedidos
+  - origem: bronze.pedidos
+    destino: silver.pedidos
+  - origem: silver.pedidos
+    destino: plataforma_gold.gold_exemplo

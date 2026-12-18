@@ -1,0 +1,10 @@
+# Os SLOs da plataforma: a meta que o monitoramento acompanha.
+# entrega/monitoramento/slo.yml
+
+slos:
+  - nome: frescor_gold
+    descricao: idade maxima do dado na camada de consumo
+    alvo: "<= 24h"
+  - nome: completude_pedidos
+    descricao: fracao dos pedidos da fonte que chegam ao gold
+    alvo: ">= 0.99"

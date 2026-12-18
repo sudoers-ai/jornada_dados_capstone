@@ -1,0 +1,66 @@
+# ==========================================================================
+# Liga Sudoers - Capstone: Production-Ready AI Data Platform
+#
+#   postgres     o armazenamento da plataforma (warehouse)
+#   plataforma   o container Python onde a equipe constroi e roda a entrega
+#                (pipeline, contratos, testes, orquestracao)
+#
+# Repositorio AUTOCONTIDO: nao depende de nenhum outro repo no ar.
+# As portas so ficam visiveis na sua maquina (127.0.0.1).
+# ==========================================================================
+name: ${COMPOSE_PROJECT_NAME:-jornada_dados_capstone}
+
+services:
+
+  postgres:
+    image: postgres:16
+    container_name: ${COMPOSE_PROJECT_NAME:-jornada_dados_capstone}_postgres
+    environment:
+      TZ: America/Sao_Paulo
+      POSTGRES_USER: sudoers
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: plataforma
+    ports:
+      - "127.0.0.1:${PORTA_POSTGRES:-9841}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U sudoers -d plataforma"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    networks: [plataforma_net]
+
+  plataforma:
+    build: ./ferramentas
+    image: ${COMPOSE_PROJECT_NAME:-jornada_dados_capstone}/plataforma
+    container_name: ${COMPOSE_PROJECT_NAME:-jornada_dados_capstone}_plataforma
+    # roda com o SEU usuario: os arquivos que a equipe salvar continuam seus
+    user: "${UID:-1000}:${GID:-1000}"
+    environment:
+      TZ: America/Sao_Paulo
+      PGHOST: postgres
+      PGUSER: sudoers
+      PGPASSWORD: password
+      PGDATABASE: plataforma
+      PYTHONPATH: /app
+    volumes:
+      - ./:/app
+    working_dir: /app
+    command: ["sleep", "infinity"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import psycopg2,os; psycopg2.connect(host='postgres',user='sudoers',password='password',dbname='plataforma')\" >/dev/null 2>&1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    networks: [plataforma_net]
+
+networks:
+  plataforma_net:
+    name: ${COMPOSE_PROJECT_NAME:-jornada_dados_capstone}_net
+
+volumes:
+  pgdata:

@@ -47,7 +47,7 @@ O contrato inteiro está em **[docs/contrato.md](./docs/contrato.md)**. O resumo
 
 * [ ] **Docker** e **Docker Compose v2**
 * [ ] **\`make\`**
-* [ ] ~2 GB de RAM livres e ~2 GB de disco
+* [ ] ~2 GB de RAM livres e ~3 GB de disco (as ferramentas prontas da Jornada)
 * [ ] As ferramentas que a equipe escolher usar rodam **dentro do container**
 
 > Você não precisa instalar Python nem PostgreSQL: tudo roda em containers.
@@ -70,6 +70,20 @@ Além do Docker, falta só o \`make\`:
 
 ---
 
+## 📦 Instalar
+
+Você vai precisar do **Docker** aberto. Só isso: não precisa instalar Python
+nem PostgreSQL.
+
+1. \`make instalar\` — baixa as ferramentas prontas da Jornada (só na primeira
+   vez; depois ficam guardadas no seu computador).
+2. \`make subir\` — liga tudo e deixa o ambiente pronto, com os dados da Liga já
+   carregados.
+
+Pronto. Comece lendo o [contrato](./docs/contrato.md).
+
+---
+
 ## ▶️ Começando
 
 ### 1. Baixe o repositório
@@ -86,14 +100,20 @@ cd jornada_dados_capstone
 make verificar
 \`\`\`
 
-### 3. Suba o ambiente
+### 3. Instale as ferramentas e suba o ambiente
 
 \`\`\`bash
-make subir
+make instalar   # baixa as ferramentas prontas da Jornada (só na primeira vez)
+make subir      # liga tudo, com os dados da Liga já carregados
 \`\`\`
 
-Sobe dois serviços: o **armazenamento** (PostgreSQL) e o **container da
-plataforma** (Python), onde a equipe roda o pipeline, os contratos e os testes.
+Sobe o **armazenamento** (PostgreSQL, já com os dados da Liga carregados) e o
+**container da plataforma** (Python), onde a equipe roda o pipeline, os
+contratos e os testes.
+
+> Se um dia aparecer "há versão nova", é porque a Jornada melhorou as
+> ferramentas. Enquanto você estiver no meio de um desafio, nada muda. Quando
+> quiser atualizar, feche os desafios abertos e rode \`make atualizar\`.
 
 ### 4. Veja onde estão
 
@@ -177,7 +197,7 @@ como a equipe raciocina.
 
 | Serviço | Endereço | Para quê |
 |---|---|---|
-| **PostgreSQL** | \`localhost:9841\`, banco \`plataforma\`, usuário \`sudoers\`, senha \`password\` | o armazenamento da plataforma |
+| **PostgreSQL** | \`localhost:9841\`, banco \`plataforma\`, usuário \`sudoers\`, senha \`password\` | o armazenamento da plataforma (já com os dados da Liga) |
 | **plataforma** | container Python (\`make plataforma\` abre um shell) | onde o pipeline, os contratos e os testes da equipe rodam |
 
 ---

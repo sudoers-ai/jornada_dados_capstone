@@ -134,7 +134,9 @@ Como você ainda não começou, tudo aparece em ⬜.
    e preencha. Os modelos servem aos dois focos.
 3. **Construa o pipeline** em `entrega/pipeline/rodar.py`. Ele lê a
    [`fonte/`](./fonte/), cria a camada de consumo no schema `plataforma_gold` e
-   grava `entrega/evidencias/manifesto.json`.
+   grava `entrega/evidencias/manifesto.json`. Para rodar:
+   `make rodar f=entrega/pipeline/rodar.py` (no container as variáveis `PG*` já
+   apontam para o banco: `psycopg2.connect()` sem argumentos conecta).
 4. **Escreva os contratos e os testes.** Os contratos descrevem as tabelas de
    consumo; os testes pegam os erros que importam.
 5. **Confira:** `make conferir`.

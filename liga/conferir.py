@@ -16,8 +16,10 @@ rubrica (docs/rubrica.md). Aqui so vale completo x incompleto, roda x nao roda.
     make conferir          confere a entrega inteira
     make conferir p=4      confere so uma parte (de 1 a 8)
 """ % None
+import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -30,6 +32,11 @@ from liga.banco import V, A, R, C, N, F, valor, colunas_de
 SCHEMA = contrato.SCHEMA_GOLD
 ENTREGA = os.path.join("/app", "entrega")
 MANIFESTO = os.path.join(ENTREGA, "evidencias", "manifesto.json")
+MODELOS = os.path.join("/app", "templates")
+
+# o texto que entrega/README.md tem no clone novo (sha256 do texto com os
+# espacos normalizados). Mudou o arquivo? tests/testar_modelos.py avisa.
+ESQUELETO_README = "3fb3d830b036abe40b8c0e079553607932b48909ea4413f461395b05025f3fe8"
 
 _cache_pipeline = None
 
@@ -58,6 +65,31 @@ def carregar_yaml(caminho):
         return None
 
 
+def resumo(t):
+    return hashlib.sha256(" ".join(t.split()).encode("utf-8")).hexdigest()
+
+
+def miolo(t):
+    """O que sobra de um .md sem os comentarios, as linhas de instrucao (citacao) e a linha do foco."""
+    t = re.sub(r"<!--.*?-->", "", t, flags=re.S)
+    linhas = [" ".join(l.split()) for l in t.splitlines()]
+    return [l for l in linhas if l and not l.startswith((">", "foco:"))]
+
+
+def e_o_modelo(caminho, modelo):
+    """True quando o arquivo da entrega ainda e o modelo copiado, sem preencher."""
+    with open(os.path.join(MODELOS, modelo), encoding="utf-8") as fh:
+        original = fh.read()
+    if caminho.endswith(".md"):
+        return miolo(texto(caminho)) == miolo(original)
+    return carregar_yaml(caminho) == yaml.safe_load(original)
+
+
+def nao_preenchido(caminho, modelo):
+    return ("x", "entrega/%s ainda e o modelo, sem preencher (templates/%s): escreva o da equipe"
+            % (caminho, modelo))
+
+
 def globs(pasta, sufixo):
     base = p(pasta)
     if not os.path.isdir(base):
@@ -73,6 +105,9 @@ def rodar_pipeline():
     if not existe("pipeline/rodar.py"):
         _cache_pipeline = (False, "falta entrega/pipeline/rodar.py")
         return _cache_pipeline
+    # o manifesto e a evidencia DESTA execucao: o de uma execucao antiga sai
+    if os.path.exists(MANIFESTO):
+        os.remove(MANIFESTO)
     r = subprocess.run([sys.executable, p("pipeline/rodar.py")],
                        capture_output=True, text=True, cwd="/app")
     _cache_pipeline = (r.returncode == 0, (r.stdout + r.stderr)[-1500:])
@@ -85,8 +120,11 @@ def parte_1():
     if not existe("01_escopo.md") or len(texto("01_escopo.md").strip()) < 80:
         itens.append(("x", "falta entrega/01_escopo.md com o problema de negocio e o escopo (use templates/01_escopo.md)"))
         return itens
+    if e_o_modelo("01_escopo.md", "01_escopo.md"):
+        return [nao_preenchido("01_escopo.md", "01_escopo.md")]
     itens.append(("ok", "entrega/01_escopo.md presente e preenchido"))
-    t = texto("01_escopo.md").lower()
+    # o foco vale fora dos comentarios: o modelo cita as duas opcoes dentro deles
+    t = re.sub(r"<!--.*?-->", "", texto("01_escopo.md"), flags=re.S).lower()
     foco = [f for f in ("analytics", "rag") if ("foco: %s" % f) in t or ("foco:%s" % f) in t]
     if foco:
         itens.append(("ok", "foco escolhido e declarado: %s" % foco[0]))
@@ -100,6 +138,8 @@ def parte_2():
     if not existe("02_requisitos.md") or len(texto("02_requisitos.md").strip()) < 80:
         itens.append(("x", "falta entrega/02_requisitos.md (use templates/02_requisitos.md)"))
         return itens
+    if e_o_modelo("02_requisitos.md", "02_requisitos.md"):
+        return [nao_preenchido("02_requisitos.md", "02_requisitos.md")]
     itens.append(("ok", "entrega/02_requisitos.md presente e preenchido"))
     t = texto("02_requisitos.md").lower()
     faltam = [n for n in contrato.NFRS if n not in t]
@@ -116,14 +156,19 @@ def parte_3():
     itens = []
     if not existe("03_arquitetura.md") or len(texto("03_arquitetura.md").strip()) < 80:
         itens.append(("x", "falta entrega/03_arquitetura.md com o desenho da solucao (use templates/03_arquitetura.md)"))
+    elif e_o_modelo("03_arquitetura.md", "03_arquitetura.md"):
+        itens.append(nao_preenchido("03_arquitetura.md", "03_arquitetura.md"))
     else:
         itens.append(("ok", "entrega/03_arquitetura.md presente"))
     adrs = globs("adr", ".md")
     adrs = [a for a in adrs if os.path.basename(a).startswith("adr-")]
-    if len(adrs) >= 3:
-        itens.append(("ok", "%d ADRs em entrega/adr/ (minimo 3)" % len(adrs)))
+    cheios = [a for a in adrs if not e_o_modelo(a, "adr.md")]
+    if len(cheios) >= 3:
+        itens.append(("ok", "%d ADRs em entrega/adr/ (minimo 3)" % len(cheios)))
     else:
-        itens.append(("x", "entrega/adr/ precisa de ao menos 3 decisoes adr-*.md (tem %d; use templates/adr.md)" % len(adrs)))
+        copias = len(adrs) - len(cheios)
+        itens.append(("x", "entrega/adr/ precisa de ao menos 3 decisoes adr-*.md preenchidas (tem %d%s; use templates/adr.md)"
+                      % (len(cheios), ", mais %d igual ao modelo" % copias if copias else "")))
     return itens
 
 
@@ -252,7 +297,9 @@ def parte_6():
             itens.append(("ok", "monitoramento/slo.yml com %d SLO(s)" % len(bons)))
         else:
             itens.append(("x", "cada SLO em slo.yml precisa de 'nome' e 'alvo'"))
-    if existe("runbook.md") and len(texto("runbook.md").strip()) >= 80:
+    if existe("runbook.md") and e_o_modelo("runbook.md", "runbook.md"):
+        itens.append(nao_preenchido("runbook.md", "runbook.md"))
+    elif existe("runbook.md") and len(texto("runbook.md").strip()) >= 80:
         itens.append(("ok", "entrega/runbook.md presente"))
     else:
         itens.append(("x", "falta entrega/runbook.md (o que fazer quando a carga falha; use templates/runbook.md)"))
@@ -264,6 +311,8 @@ def parte_7():
     cat = carregar_yaml("governanca/catalogo.yml")
     if cat is None or not isinstance(cat, dict) or not cat.get("datasets"):
         itens.append(("x", "falta entrega/governanca/catalogo.yml com os datasets (dono e classificacao; use templates/catalogo.yml)"))
+    elif e_o_modelo("governanca/catalogo.yml", "catalogo.yml"):
+        itens.append(nao_preenchido("governanca/catalogo.yml", "catalogo.yml"))
     else:
         bons = [d for d in cat["datasets"] if isinstance(d, dict) and d.get("dono") and d.get("classificacao")]
         if bons:
@@ -273,6 +322,8 @@ def parte_7():
     lin = carregar_yaml("governanca/linhagem.yml")
     if lin is None or not isinstance(lin, dict) or not lin.get("linhagem"):
         itens.append(("x", "falta entrega/governanca/linhagem.yml (de onde cada tabela vem; use templates/linhagem.yml)"))
+    elif e_o_modelo("governanca/linhagem.yml", "linhagem.yml"):
+        itens.append(nao_preenchido("governanca/linhagem.yml", "linhagem.yml"))
     else:
         bons = [e for e in lin["linhagem"] if isinstance(e, dict) and e.get("origem") and e.get("destino")]
         if bons:
@@ -284,11 +335,15 @@ def parte_7():
 
 def parte_8():
     itens = []
-    if existe("custos.md") and len(texto("custos.md").strip()) >= 80:
+    if existe("custos.md") and e_o_modelo("custos.md", "custos.md"):
+        itens.append(nao_preenchido("custos.md", "custos.md"))
+    elif existe("custos.md") and len(texto("custos.md").strip()) >= 80:
         itens.append(("ok", "entrega/custos.md presente"))
     else:
         itens.append(("x", "falta entrega/custos.md com a estimativa de custos (use templates/custos.md)"))
-    if existe("README.md") and len(texto("README.md").strip()) >= 80:
+    if existe("README.md") and resumo(texto("README.md")) == ESQUELETO_README:
+        itens.append(("x", "entrega/README.md ainda e o texto que veio no repositorio: escreva o passo a passo da demonstracao"))
+    elif existe("README.md") and len(texto("README.md").strip()) >= 80:
         itens.append(("ok", "entrega/README.md com o passo a passo da demonstracao"))
     else:
         itens.append(("x", "falta entrega/README.md explicando como subir e demonstrar a plataforma"))

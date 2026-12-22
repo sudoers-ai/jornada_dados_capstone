@@ -40,14 +40,31 @@ A conferência automática aprova a entrega quando **tudo** abaixo vale. Ela
 **não dá nota** e **não julga as escolhas** — só completo × incompleto, roda ×
 não roda:
 
-1. os arquivos de cada parte existem e estão preenchidos;
+1. os arquivos de cada parte existem e estão preenchidos (o modelo copiado sem
+   preencher não conta, nem o `entrega/README.md` como veio no repositório);
 2. há foco declarado e os cinco requisitos não funcionais aparecem;
 3. há ao menos 3 ADRs;
 4. o **pipeline roda sem erro** e cria ao menos uma tabela em `plataforma_gold`;
-5. o pipeline grava `evidencias/manifesto.json` com `tabelas`, `slos` e `gerado_em`;
+5. o pipeline grava, **a cada execução**, `evidencias/manifesto.json` com
+   `tabelas`, `slos` e `gerado_em` (veja o exemplo abaixo);
 6. cada contrato de dados **bate com a tabela** (colunas, chave única, não-nulos, mínimo de linhas);
 7. os **testes da equipe passam**;
 8. o fluxo de orquestração, o SLO, o runbook, o catálogo e a linhagem existem e têm a estrutura mínima.
+
+## O manifesto
+
+O `evidencias/manifesto.json` é a evidência da execução. `tabelas` é um objeto
+(ou uma lista), com uma entrada por tabela da camada de consumo:
+
+```json
+{
+  "tabelas": { "plataforma_gold.minha_tabela": 1234 },
+  "slos": { "frescor_gold": "<= 24h" },
+  "gerado_em": "2027-03-01T06:00:00"
+}
+```
+
+A conferência apaga o manifesto antes de rodar o pipeline: vale o desta vez.
 
 ## As duas regras da Jornada
 

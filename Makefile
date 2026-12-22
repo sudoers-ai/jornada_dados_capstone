@@ -130,6 +130,8 @@ testar-sem-solucao: guarda-apagar ## (CI) a entrega vazia reprova, os chamados r
 	@if docker compose exec -T plataforma python -m liga.conferir >/dev/null 2>&1; then \
 	  echo "  X a conferencia aprovou com a entrega vazia"; exit 1; \
 	else echo "  ok a conferencia reprova a entrega vazia"; fi
+	@echo "  [sem-solucao] os modelos copiados sem preencher devem REPROVAR..."
+	@docker compose exec -T plataforma python tests/testar_modelos.py
 	@$(MAKE) --no-print-directory testar-cenarios
 
 testar-com-solucao: ## (provas privadas) aplica SOLUCOES= e confere que aprovam e as erradas reprovam

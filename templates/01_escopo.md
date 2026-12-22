@@ -9,7 +9,7 @@
 <!-- O que entra e o que fica de fora desta entrega. -->
 
 ## O foco escolhido
-<!-- A equipe escolhe UM. Deixe a linha abaixo com o foco, sem o <!-- -->. -->
+<!-- A equipe escolhe UM. Deixe a linha abaixo com o foco, fora de comentario. -->
 foco: analytics
 <!-- ou:  foco: rag   -->
 

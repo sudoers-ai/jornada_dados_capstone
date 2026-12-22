@@ -77,8 +77,9 @@ def conferir(aberto_em):
         r.append((True, "o historico ficou intacto (%d dias) e so os %d dias novos entraram como incremental"
                   % (n_hist, n_inc)))
     elif n_hist == 0:
-        r.append((False, "o historico sumiu (rodar o script com o defeito regrava a tabela): reabra com "
-                         "make cenario c=p3, traga o seu codigo de chamados/p3.anterior.py e rode de novo"))
+        r.append((False, "o historico sumiu: a tabela foi regravada inteira (o script faz isso como veio). "
+                         "Reabra com make cenario c=p3 (o seu codigo fica em chamados/p3.anterior.py), "
+                         "acrescente so os dias depois da marca d'agua, sem regravar a tabela, e rode de novo"))
     else:
         r.append((False, "a carga nao foi incremental: ha %d dias 'historico' e %d 'incremental' "
                          "(esperado %d e %d). Processe so os dias depois da marca d'agua"

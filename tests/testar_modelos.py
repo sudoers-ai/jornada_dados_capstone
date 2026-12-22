@@ -84,6 +84,15 @@ def main():
             confere("modelo sem preencher reprova: %s" % alvo, alvo in saida)
 
         for destino, modelo in COPIAS.items():
+            if destino.endswith(".md"):
+                so_titulos = [l for l in ler("templates", modelo).splitlines() if l.startswith("#")]
+                gravar(tmp, destino, "\n".join(so_titulos) + "\n<!-- %s -->\n" % ("x" * 100))
+        saida = "\n".join(vermelhos())
+        for alvo in ["01_escopo.md", "02_requisitos.md", "03_arquitetura.md", "entrega/adr/",
+                     "runbook.md", "custos.md"]:
+            confere("so os titulos do modelo reprovam: %s" % alvo, alvo in saida)
+
+        for destino, modelo in COPIAS.items():
             conteudo = ler("templates", modelo)
             if destino.endswith(".yml"):
                 conteudo = conteudo.replace("gold_exemplo", "receita_diaria")

@@ -77,11 +77,11 @@ def miolo(t):
 
 
 def e_o_modelo(caminho, modelo):
-    """True quando o arquivo da entrega ainda e o modelo copiado, sem preencher."""
+    """True quando o arquivo da entrega nao tem nada que o modelo ja nao trouxesse."""
     with open(os.path.join(MODELOS, modelo), encoding="utf-8") as fh:
         original = fh.read()
     if caminho.endswith(".md"):
-        return miolo(texto(caminho)) == miolo(original)
+        return not set(miolo(texto(caminho))) - set(miolo(original))
     return carregar_yaml(caminho) == yaml.safe_load(original)
 
 

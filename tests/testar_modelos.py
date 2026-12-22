@@ -202,6 +202,47 @@ def casos_do_porque(base):
                   lambda: [s for s, t in itens(conteudo)] == ["ok"])
 
 
+def casos_do_yaml(base):
+    """YAML que nao abre nao e arquivo que falta: a mensagem diz o arquivo e a linha."""
+    pasta = os.path.join(base, "entrega")
+    usar(pasta)
+
+    def aviso(caminho, linha):
+        onde = ", perto da linha %d" % linha if linha else ""
+        return ("x", "Não consegui ler entrega/%s%s. Se o texto tem dois-pontos (:), "
+                     "ponha o texto entre aspas." % (caminho, onde))
+
+    def contrato_x():
+        conferir._cache_pipeline = (True, "")
+        try:
+            return conferir.parte_5()
+        finally:
+            conferir._cache_pipeline = None
+
+    arquivos = [("orquestracao/fluxo.yml", conferir.parte_6), ("monitoramento/slo.yml", conferir.parte_6),
+                ("governanca/catalogo.yml", conferir.parte_7), ("governanca/linhagem.yml", conferir.parte_7),
+                ("contratos/x.yml", contrato_x), ("contratos/y.yaml", contrato_x)]
+    for caminho, parte in arquivos:
+        def do_arquivo():
+            nome = os.path.basename(caminho)
+            return [(s, t) for s, t in parte() if nome in t]
+
+        gravar(pasta, caminho, "# da equipe\nnome: carga\ndescricao: diaria: antes das 8h\n")
+        tenta("%s com dois-pontos sem aspas: diz a linha" % caminho,
+              lambda: do_arquivo() == [aviso(caminho, 3)])
+        gravar(pasta, caminho, "descricao: diaria\x07\n")  # erro do parser sem linha
+        tenta("%s com erro sem linha: nao inventa a linha" % caminho,
+              lambda: do_arquivo() == [aviso(caminho, None)])
+        os.remove(os.path.join(pasta, caminho))
+
+    saida = " ".join(t for parte in (contrato_x, conferir.parte_6, conferir.parte_7) for _, t in parte())
+    for alvo in ["entrega/contratos/*.yml", "entrega/orquestracao/fluxo.yml", "entrega/monitoramento/slo.yml",
+                 "entrega/governanca/catalogo.yml", "entrega/governanca/linhagem.yml"]:
+        confere("arquivo que falta segue como falta: %s" % alvo,
+                re.search(r"falta [^;]*%s" % re.escape(alvo), saida) is not None)
+    confere("arquivo que falta nao vira erro de leitura", "consegui ler" not in saida)
+
+
 def main():
     tmp = tempfile.mkdtemp()
     try:
@@ -254,6 +295,7 @@ def main():
                 any("manifesto.json" in t for s, t in conferir.parte_4() if s == "x"))
         casos_da_revisao(os.path.join(tmp, "revisao"))
         casos_do_porque(os.path.join(tmp, "porque"))
+        casos_do_yaml(os.path.join(tmp, "yaml"))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     if falhas:

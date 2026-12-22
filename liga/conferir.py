@@ -78,6 +78,21 @@ def carregar_yaml(caminho):
         return None
 
 
+def yaml_que_nao_abre(caminho):
+    """O item a mostrar quando o arquivo existe e o YAML nao abre; None nos outros casos (se o
+    arquivo nao existe, quem chamou ja diz que falta)."""
+    try:
+        yaml.safe_load(ler(p(caminho)))
+    except OSError:
+        return None
+    except Exception as e:  # noqa: BLE001
+        marca = getattr(e, "problem_mark", None)
+        linha = ", perto da linha %d" % (marca.line + 1) if marca else ""
+        return ("x", "Não consegui ler entrega/%s%s. Se o texto tem dois-pontos (:), ponha o texto entre aspas."
+                % (caminho, linha))
+    return None
+
+
 def miolo(t):
     """O que sobra de um .md sem os comentarios e a linha do foco. As citacoes contam: as que o
     modelo ja traz se anulam na comparacao com ele."""
@@ -243,6 +258,9 @@ def parte_4():
 def _confere_contrato(arq):
     """Valida um contrato .yml e o compara com a tabela produzida. Lista de (simbolo, texto)."""
     out = []
+    ruim = yaml_que_nao_abre(arq)
+    if ruim:
+        return [ruim]
     c = carregar_yaml(arq)
     if not isinstance(c, dict):
         return [("x", "%s: nao e um YAML valido" % arq)]
@@ -320,14 +338,20 @@ def parte_5():
 def parte_6():
     itens = []
     fluxo = carregar_yaml("orquestracao/fluxo.yml")
-    if fluxo is None or not isinstance(fluxo, dict) or not fluxo.get("passos"):
+    ruim = yaml_que_nao_abre("orquestracao/fluxo.yml")
+    if ruim:
+        itens.append(ruim)
+    elif fluxo is None or not isinstance(fluxo, dict) or not fluxo.get("passos"):
         itens.append(("x", "falta entrega/orquestracao/fluxo.yml com os passos ordenados (use templates/fluxo.yml)"))
     elif e_o_modelo("orquestracao/fluxo.yml", "fluxo.yml"):
         itens.append(nao_preenchido("orquestracao/fluxo.yml", "fluxo.yml"))
     else:
         itens.append(("ok", "orquestracao/fluxo.yml com %d passo(s)" % len(fluxo["passos"])))
     slo = carregar_yaml("monitoramento/slo.yml")
-    if slo is None or not isinstance(slo, dict) or not slo.get("slos"):
+    ruim = yaml_que_nao_abre("monitoramento/slo.yml")
+    if ruim:
+        itens.append(ruim)
+    elif slo is None or not isinstance(slo, dict) or not slo.get("slos"):
         itens.append(("x", "falta entrega/monitoramento/slo.yml com ao menos um SLO (nome e alvo)"))
     elif e_o_modelo("monitoramento/slo.yml", "slo.yml"):
         itens.append(nao_preenchido("monitoramento/slo.yml", "slo.yml"))
@@ -349,7 +373,10 @@ def parte_6():
 def parte_7():
     itens = []
     cat = carregar_yaml("governanca/catalogo.yml")
-    if cat is None or not isinstance(cat, dict) or not cat.get("datasets"):
+    ruim = yaml_que_nao_abre("governanca/catalogo.yml")
+    if ruim:
+        itens.append(ruim)
+    elif cat is None or not isinstance(cat, dict) or not cat.get("datasets"):
         itens.append(("x", "falta entrega/governanca/catalogo.yml com os datasets (dono e classificacao; use templates/catalogo.yml)"))
     elif e_o_modelo("governanca/catalogo.yml", "catalogo.yml"):
         itens.append(nao_preenchido("governanca/catalogo.yml", "catalogo.yml"))
@@ -360,7 +387,10 @@ def parte_7():
         else:
             itens.append(("x", "cada dataset no catalogo precisa de 'dono' e 'classificacao'"))
     lin = carregar_yaml("governanca/linhagem.yml")
-    if lin is None or not isinstance(lin, dict) or not lin.get("linhagem"):
+    ruim = yaml_que_nao_abre("governanca/linhagem.yml")
+    if ruim:
+        itens.append(ruim)
+    elif lin is None or not isinstance(lin, dict) or not lin.get("linhagem"):
         itens.append(("x", "falta entrega/governanca/linhagem.yml (de onde cada tabela vem; use templates/linhagem.yml)"))
     elif e_o_modelo("governanca/linhagem.yml", "linhagem.yml"):
         itens.append(nao_preenchido("governanca/linhagem.yml", "linhagem.yml"))

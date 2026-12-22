@@ -16,7 +16,6 @@ rubrica (docs/rubrica.md). Aqui so vale completo x incompleto, roda x nao roda.
     make conferir          confere a entrega inteira
     make conferir p=4      confere so uma parte (de 1 a 8)
 """ % None
-import hashlib
 import json
 import os
 import re
@@ -32,11 +31,15 @@ from liga.banco import V, A, R, C, N, F, valor, colunas_de
 SCHEMA = contrato.SCHEMA_GOLD
 ENTREGA = os.path.join("/app", "entrega")
 MANIFESTO = os.path.join(ENTREGA, "evidencias", "manifesto.json")
-MODELOS = os.path.join("/app", "templates")
+# o texto de cada modelo (e do entrega/README.md) em cada versao publicada. A conferencia
+# compara com ele, e nao com o disco: a equipe pode preencher ou mover os arquivos de templates/.
+# Mudou um modelo? acrescente a versao nova (tests/testar_modelos.py avisa).
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "modelos_originais.json"),
+          encoding="utf-8") as _fh:
+    ORIGINAIS = json.load(_fh)
 
-# o texto que entrega/README.md tem no clone novo (sha256 do texto com os
-# espacos normalizados). Mudou o arquivo? tests/testar_modelos.py avisa.
-ESQUELETO_README = "3fb3d830b036abe40b8c0e079553607932b48909ea4413f461395b05025f3fe8"
+# uma linha do foco: "foco: rag", "Foco: rag", "- foco: rag", "**Foco:** rag"
+LINHA_DO_FOCO = re.compile(r"[\s>*_`+#-]*foco[\s*_`]*:")
 
 _cache_pipeline = None
 
@@ -49,24 +52,30 @@ def existe(caminho):
     return os.path.exists(p(caminho))
 
 
+def ler(arquivo):
+    """O texto do arquivo. Quem salvou no Windows em ANSI ou UTF-16 preencheu do mesmo jeito."""
+    with open(arquivo, "rb") as fh:
+        dados = fh.read()
+    if dados[:2] in (b"\xff\xfe", b"\xfe\xff"):
+        return dados.decode("utf-16", "replace")
+    try:
+        return dados.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        return dados.decode("cp1252", "replace")
+
+
 def texto(caminho):
     try:
-        with open(p(caminho), encoding="utf-8") as fh:
-            return fh.read()
+        return ler(p(caminho))
     except OSError:
         return ""
 
 
 def carregar_yaml(caminho):
     try:
-        with open(p(caminho), encoding="utf-8") as fh:
-            return yaml.safe_load(fh) or {}
+        return yaml.safe_load(ler(p(caminho))) or {}
     except Exception:  # noqa: BLE001
         return None
-
-
-def resumo(t):
-    return hashlib.sha256(" ".join(t.split()).encode("utf-8")).hexdigest()
 
 
 def miolo(t):
@@ -74,16 +83,15 @@ def miolo(t):
     modelo ja traz se anulam na comparacao com ele."""
     t = re.sub(r"<!--.*?-->", "", t, flags=re.S)
     linhas = [" ".join(l.split()) for l in t.splitlines()]
-    return [l for l in linhas if l and not l.startswith("foco:")]
+    return [l for l in linhas if l and not LINHA_DO_FOCO.match(l.lower())]
 
 
 def e_o_modelo(caminho, modelo):
     """True quando o arquivo da entrega nao tem nada que o modelo ja nao trouxesse."""
-    with open(os.path.join(MODELOS, modelo), encoding="utf-8") as fh:
-        original = fh.read()
+    originais = ORIGINAIS[modelo]
     if caminho.endswith(".md"):
-        return not set(miolo(texto(caminho))) - set(miolo(original))
-    return carregar_yaml(caminho) == yaml.safe_load(original)
+        return not set(miolo(texto(caminho))) - {l for o in originais for l in miolo(o)}
+    return carregar_yaml(caminho) in [yaml.safe_load(o) for o in originais]
 
 
 def nao_preenchido(caminho, modelo):
@@ -110,7 +118,7 @@ def rodar_pipeline():
     if os.path.exists(MANIFESTO):
         os.remove(MANIFESTO)
     r = subprocess.run([sys.executable, p("pipeline/rodar.py")],
-                       capture_output=True, text=True, cwd="/app")
+                       capture_output=True, text=True, errors="replace", cwd="/app")
     _cache_pipeline = (r.returncode == 0, (r.stdout + r.stderr)[-1500:])
     return _cache_pipeline
 
@@ -126,7 +134,7 @@ def parte_1():
     itens.append(("ok", "entrega/01_escopo.md presente e preenchido"))
     # o foco vale fora dos comentarios: o modelo cita as duas opcoes dentro deles
     t = re.sub(r"<!--.*?-->", "", texto("01_escopo.md"), flags=re.S).lower()
-    foco = [f for f in ("analytics", "rag") if ("foco: %s" % f) in t or ("foco:%s" % f) in t]
+    foco = [f for f in ("analytics", "rag") if re.search(r"foco[\s*_`]*:[\s*_`]*%s" % f, t)]
     if foco:
         itens.append(("ok", "foco escolhido e declarado: %s" % foco[0]))
     else:
@@ -273,7 +281,7 @@ def parte_5():
         itens.append(("x", "falta a pasta entrega/testes/ com os testes da equipe (test_*.py)"))
     else:
         r = subprocess.run([sys.executable, "-m", "pytest", "-q", p("testes")],
-                           capture_output=True, text=True, cwd="/app")
+                           capture_output=True, text=True, errors="replace", cwd="/app")
         if r.returncode == 0:
             linha = [l for l in r.stdout.strip().splitlines() if l.strip()]
             itens.append(("ok", "os testes da equipe passam (%s)" % (linha[-1] if linha else "pytest ok")))
@@ -288,11 +296,15 @@ def parte_6():
     fluxo = carregar_yaml("orquestracao/fluxo.yml")
     if fluxo is None or not isinstance(fluxo, dict) or not fluxo.get("passos"):
         itens.append(("x", "falta entrega/orquestracao/fluxo.yml com os passos ordenados (use templates/fluxo.yml)"))
+    elif e_o_modelo("orquestracao/fluxo.yml", "fluxo.yml"):
+        itens.append(nao_preenchido("orquestracao/fluxo.yml", "fluxo.yml"))
     else:
         itens.append(("ok", "orquestracao/fluxo.yml com %d passo(s)" % len(fluxo["passos"])))
     slo = carregar_yaml("monitoramento/slo.yml")
     if slo is None or not isinstance(slo, dict) or not slo.get("slos"):
         itens.append(("x", "falta entrega/monitoramento/slo.yml com ao menos um SLO (nome e alvo)"))
+    elif e_o_modelo("monitoramento/slo.yml", "slo.yml"):
+        itens.append(nao_preenchido("monitoramento/slo.yml", "slo.yml"))
     else:
         bons = [s for s in slo["slos"] if isinstance(s, dict) and s.get("nome") and "alvo" in s]
         if bons:
@@ -343,7 +355,7 @@ def parte_8():
         itens.append(("ok", "entrega/custos.md presente"))
     else:
         itens.append(("x", "falta entrega/custos.md com a estimativa de custos (use templates/custos.md)"))
-    if existe("README.md") and resumo(texto("README.md")) == ESQUELETO_README:
+    if existe("README.md") and e_o_modelo("README.md", "entrega/README.md"):
         itens.append(("x", "entrega/README.md ainda e o texto que veio no repositorio: escreva o passo a passo da demonstracao"))
     elif existe("README.md") and len(texto("README.md").strip()) >= 80:
         itens.append(("ok", "entrega/README.md com o passo a passo da demonstracao"))
@@ -373,7 +385,13 @@ def conferir(parte=None):
     for n in partes:
         titulo = dict((p2[0], p2[1]) for p2 in contrato.PARTES)[n]
         print("\n  %s%d. %s%s" % (N, n, titulo, F))
-        for simbolo, txt in PARTES_FN[n]():
+        try:
+            itens = PARTES_FN[n]()
+        except Exception as e:  # noqa: BLE001  -- a equipe le o motivo, nunca um traceback
+            motivo = (str(e).strip() or type(e).__name__).splitlines()[0]
+            itens = [("x", "nao deu para conferir esta parte; revise os arquivos que ela le (%s: %s)"
+                      % (type(e).__name__, motivo))]
+        for simbolo, txt in itens:
             if simbolo == "x":
                 total_falhas += 1
             print("    %s %s" % (SIMB[simbolo], txt))

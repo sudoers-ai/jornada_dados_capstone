@@ -32,7 +32,11 @@ COPIAS = {
     "governanca/catalogo.yml": "catalogo.yml",
     "governanca/linhagem.yml": "linhagem.yml",
     "custos.md": "custos.md",
+    "orquestracao/fluxo.yml": "fluxo.yml",
+    "monitoramento/slo.yml": "slo.yml",
 }
+# o que a equipe troca em cada .yml do modelo para ele passar a ser dela
+DA_EQUIPE = {"gold_exemplo": "receita_diaria", "nome: ingestao": "nome: carga", '"<= 24h"': '"<= 12h"'}
 TEXTO_DA_EQUIPE = "\nTexto da equipe: a carga diaria alimenta o painel de receita e o de atrasos.\n"
 
 falhas = []
@@ -71,6 +75,96 @@ def vermelhos():
     return itens
 
 
+def tenta(nome, caso):
+    """confere() para um caso que, com defeito, levantaria uma excecao."""
+    try:
+        certo = caso()
+    except Exception as e:  # noqa: BLE001
+        nome, certo = "%s (%s)" % (nome, type(e).__name__), False
+    confere(nome, certo)
+
+
+def do_modelo(parte):
+    return [t for s, t in parte() if s == "x" and ("ainda e o" in t or "igual ao modelo" in t)]
+
+
+def casos_da_revisao(base):
+    pasta = os.path.join(base, "entrega")
+    outros = os.path.join(base, "templates")
+    os.makedirs(outros)
+    usar(pasta)
+    escopo = ler("templates", "01_escopo.md")
+    for linha in ["Foco: analytics", "- foco: rag", "**Foco:** analytics"]:
+        gravar(pasta, "01_escopo.md", escopo.replace("foco: analytics\n", linha + "\n"))
+        tenta("escopo so com '%s' reprova" % linha, lambda: bool(do_modelo(conferir.parte_1)))
+    gravar(pasta, "01_escopo.md", escopo.replace("foco: analytics", "- **Foco:** rag") + TEXTO_DA_EQUIPE)
+    tenta("foco em lista e negrito vale", lambda: not [t for s, t in conferir.parte_1() if s == "x"])
+
+    # as versoes publicadas antes traziam a crase com barra
+    for destino, modelo in COPIAS.items():
+        if destino.endswith(".md"):
+            gravar(pasta, destino, ler("templates", modelo).replace("`", "\\`"))
+    gravar(pasta, "README.md", ler("entrega", "README.md").replace("`", "\\`"))
+    for nome, parte, n in [("escopo", conferir.parte_1, 1), ("requisitos", conferir.parte_2, 1),
+                           ("arquitetura e ADRs", conferir.parte_3, 2), ("runbook", conferir.parte_6, 1),
+                           ("custos e README", conferir.parte_8, 2)]:
+        tenta("modelo antigo sem preencher reprova: %s" % nome, lambda: len(do_modelo(parte)) == n)
+
+    linhas = ler("entrega", "README.md").splitlines()
+    gravar(pasta, "README.md", "\n".join(linhas[:-1]))
+    tenta("README so com uma linha a menos reprova",
+          lambda: any("entrega/README.md" in t for t in do_modelo(conferir.parte_8)))
+
+    # a equipe preencheu dentro de templates/ e copiou; depois, moveu os modelos
+    cheio = escopo + TEXTO_DA_EQUIPE
+    gravar(outros, "01_escopo.md", cheio)
+    gravar(pasta, "01_escopo.md", cheio)
+    conferir.MODELOS = outros
+    tenta("preenchido dentro de templates/ e copiado aprova", lambda: not do_modelo(conferir.parte_1))
+    os.remove(os.path.join(outros, "01_escopo.md"))
+    tenta("modelo movido de templates/ nao quebra", lambda: not do_modelo(conferir.parte_1))
+    conferir.MODELOS = os.path.join(RAIZ, "templates")
+
+    adrs = ["adr/adr-000%d.md" % i for i in (1, 2, 3)]
+    for codec in ["cp1252", "utf-16", "utf-8-sig"]:
+        for a in adrs:
+            os.makedirs(os.path.join(pasta, "adr"), exist_ok=True)
+            with open(os.path.join(pasta, a), "w", encoding=codec) as fh:
+                fh.write(ler("templates", "adr.md"))
+        for sobra in ["adr/adr-0001-um.md", "adr/adr-0002-dois.md", "adr/adr-0003-tres.md"]:
+            if os.path.exists(os.path.join(pasta, sobra)):
+                os.remove(os.path.join(pasta, sobra))
+        tenta("ADR sem preencher em %s reprova" % codec,
+              lambda: any("tem 0, mais 3" in t for t in do_modelo(conferir.parte_3)))
+    for a in adrs:
+        with open(os.path.join(pasta, a), "w", encoding="cp1252") as fh:
+            fh.write(ler("templates", "adr.md") + "\nDecisão da equipe: carga incremental.\n")
+    tenta("ADR preenchido fora de UTF-8 conta",
+          lambda: any("3 ADRs" in t for s, t in conferir.parte_3() if s == "ok"))
+
+    def nao_quebra():
+        def falha(*_):
+            raise RuntimeError('column "nada" does not exist')
+        antes = conferir.valor, conferir.colunas_de
+        conferir.valor, conferir.colunas_de = falha, lambda *_: ["chave", "valor"]
+        conferir._cache_pipeline = (True, "")
+        gravar(pasta, "contratos/x.yml", ler("templates", "contrato_de_dados.yml"))
+        try:
+            return conferir.conferir(5) is False
+        finally:
+            conferir.valor, conferir.colunas_de = antes
+            conferir._cache_pipeline = None
+
+    tenta("erro ao conferir vira mensagem, sem traceback", nao_quebra)
+
+    def em_dia():
+        atuais = [("templates", m) for m in set(COPIAS.values())] + [("entrega", "README.md")]
+        return all(ler(d, m) in conferir.ORIGINAIS["entrega/README.md" if d == "entrega" else m]
+                   for d, m in atuais)
+
+    tenta("os modelos de hoje estao em liga/modelos_originais.json", em_dia)
+
+
 def main():
     tmp = tempfile.mkdtemp()
     try:
@@ -80,7 +174,8 @@ def main():
         gravar(tmp, "README.md", ler("entrega", "README.md"))
         saida = "\n".join(vermelhos())
         for alvo in ["01_escopo.md", "02_requisitos.md", "03_arquitetura.md", "entrega/adr/",
-                     "runbook.md", "catalogo.yml", "linhagem.yml", "custos.md", "entrega/README.md"]:
+                     "runbook.md", "catalogo.yml", "linhagem.yml", "custos.md", "entrega/README.md",
+                     "fluxo.yml", "slo.yml"]:
             confere("modelo sem preencher reprova: %s" % alvo, alvo in saida)
 
         for destino, modelo in COPIAS.items():
@@ -95,14 +190,12 @@ def main():
         for destino, modelo in COPIAS.items():
             conteudo = ler("templates", modelo)
             if destino.endswith(".yml"):
-                conteudo = conteudo.replace("gold_exemplo", "receita_diaria")
+                for de, para in DA_EQUIPE.items():
+                    conteudo = conteudo.replace(de, para)
             else:
                 conteudo += TEXTO_DA_EQUIPE
             gravar(tmp, destino, conteudo)
         gravar(tmp, "README.md", ler("entrega", "README.md") + TEXTO_DA_EQUIPE)
-        # o fluxo e o SLO do modelo valem como estao
-        gravar(tmp, "orquestracao/fluxo.yml", ler("templates", "fluxo.yml"))
-        gravar(tmp, "monitoramento/slo.yml", ler("templates", "slo.yml"))
         sobra = vermelhos()
         confere("texto da equipe aprova%s" % (": " + "; ".join(sobra) if sobra else ""), not sobra)
 
@@ -122,6 +215,7 @@ def main():
         usar(tmp)
         confere("manifesto de uma execucao antiga nao vale",
                 any("manifesto.json" in t for s, t in conferir.parte_4() if s == "x"))
+        casos_da_revisao(os.path.join(tmp, "revisao"))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     if falhas:

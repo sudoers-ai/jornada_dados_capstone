@@ -10,8 +10,12 @@ O que e conferido:
   1. todo link relativo e toda imagem citada nos .md existe;
   2. todo \`make <alvo>\` citado existe no Makefile;
   3. todo \`p=<n>\` citado esta entre 1 e 8 (as partes do contrato);
-  4. o contrato (liga/contrato.py) tem 8 partes e cada uma e citada no docs/contrato.md.
+  4. o contrato (liga/contrato.py) tem 8 partes e cada uma e citada no docs/contrato.md;
+  5. o codigo da dica 3 de cada chamado so usa nomes que o modelo do chamado
+     ou o proprio trecho definem (senao quem copia a dica leva NameError).
 """
+import ast
+import builtins
 import os
 import re
 import sys
@@ -84,6 +88,32 @@ for n, titulo, _ in contrato.PARTES:
     palavra = sem_acento(titulo.split()[0].rstrip(","))
     if palavra not in contrato_md:
         erros.append("docs/contrato.md nao menciona a parte %d (%s)" % (n, titulo))
+
+# 5. o codigo das dicas roda dentro do modelo -----------------------------
+def nomes_definidos(arvore):
+    for no in ast.walk(arvore):
+        if isinstance(no, (ast.Import, ast.ImportFrom)):
+            for a in no.names:
+                yield (a.asname or a.name).split(".")[0]
+        elif isinstance(no, (ast.FunctionDef, ast.ClassDef)):
+            yield no.name
+        elif isinstance(no, ast.arg):
+            yield no.arg
+        elif isinstance(no, ast.Name) and isinstance(no.ctx, ast.Store):
+            yield no.id
+
+
+for c in sorted(os.listdir(os.path.join(RAIZ, "cenarios"))):
+    pasta = os.path.join("cenarios", c)
+    if not os.path.isfile(os.path.join(RAIZ, pasta, "modelo.py")):
+        continue
+    for trecho in re.findall(r"\x60\x60\x60python\n(.*?)\x60\x60\x60", ler(os.path.join(pasta, "dica3.md")), flags=re.S):
+        arvore = ast.parse(trecho)
+        tem = set(nomes_definidos(arvore)) | set(dir(builtins))
+        tem |= set(nomes_definidos(ast.parse(ler(os.path.join(pasta, "modelo.py")))))
+        usados = {n.id for n in ast.walk(arvore) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load)}
+        for nome in sorted(usados - tem):
+            erros.append("%s/dica3.md: usa '%s' e nem o modelo nem a dica o definem" % (pasta, nome))
 
 print("links: %d   comandos make: %d   partes: %d" % (n_links, n_make, n_partes))
 if erros:

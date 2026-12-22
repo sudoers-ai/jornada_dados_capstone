@@ -2,7 +2,7 @@
 
 > ⬅️ [README principal](../README.md) · [o contrato](./contrato.md)
 
-A **banca** dá a nota na demonstração (aula 3). O \`make conferir\` é
+A **banca** dá a nota na demonstração (aula 3). O `make conferir` é
 pré-requisito: ele garante que a entrega está **completa e roda**; a banca
 avalia a **qualidade** das escolhas. Na demonstração, a banca **muda um
 cenário na hora** (um requisito novo, um pico de volume, um dado sensível que
@@ -38,9 +38,9 @@ Cada item vale de **0 a 3**:
 
 ## Observações para a banca
 
-- A conferência automática (\`make conferir\`) já garante presença, pipeline rodando,
+- A conferência automática (`make conferir`) já garante presença, pipeline rodando,
   contratos batendo e testes passando. **Não gaste a banca nisso**: foque em
   qualidade, trade-offs e na reação à mudança de cenário.
 - Peça à equipe para abrir **um ADR** e defender a alternativa que descartou.
-- A mudança de cenário é sorteada na hora; sugestões em \`docs/cenarios_banca.md\`
+- A mudança de cenário é sorteada na hora; sugestões em `docs/cenarios_banca.md`
   (uso interno da banca; não vem no repositório do aluno).

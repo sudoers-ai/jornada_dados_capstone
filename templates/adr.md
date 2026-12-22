@@ -1,6 +1,6 @@
 # ADR-0001: <título da decisão>
 
-> Um arquivo por decisão, em \`entrega/adr/adr-NNNN-<assunto>.md\`. Mínimo 3.
+> Um arquivo por decisão, em `entrega/adr/adr-NNNN-<assunto>.md`. Mínimo 3.
 
 - **Status:** aceita
 - **Data:** AAAA-MM-DD

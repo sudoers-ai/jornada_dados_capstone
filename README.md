@@ -7,7 +7,7 @@
 > **equipe**, com **contrato fechado** e **banca**.
 >
 > Este repositório é **autocontido**: não depende de nenhum outro. Você só
-> precisa de Docker e \`make\`.
+> precisa de Docker e `make`.
 
 A Liga Sudoers contrata a sua equipe — já **sênior** — para montar a
 **plataforma de dados que vai alimentar os produtos de IA**. Não é uma trilha
@@ -21,9 +21,9 @@ arquitetura.
 
 Nos outros repositórios da Jornada você segue uma trilha e resolve chamados.
 No capstone **não há trilha nem chamados**: há um **contrato** com oito partes,
-que a equipe entrega na pasta [\`entrega/\`](./entrega/).
+que a equipe entrega na pasta [`entrega/`](./entrega/).
 
-- O \`make conferir\` diz se a entrega está **completa e roda** — e só isso. Ele
+- O `make conferir` diz se a entrega está **completa e roda** — e só isso. Ele
   **não dá nota**.
 - A **nota** é da **banca**, na demonstração (aula 3), pela
   [rubrica](./docs/rubrica.md), **com uma mudança de cenário na hora**.
@@ -46,7 +46,7 @@ O contrato inteiro está em **[docs/contrato.md](./docs/contrato.md)**. O resumo
 ## ✅ Pré-requisitos
 
 * [ ] **Docker** e **Docker Compose v2**
-* [ ] **\`make\`**
+* [ ] **`make`**
 * [ ] ~2 GB de RAM livres e ~3 GB de disco (as ferramentas prontas da Jornada)
 * [ ] As ferramentas que a equipe escolher usar rodam **dentro do container**
 
@@ -55,18 +55,18 @@ O contrato inteiro está em **[docs/contrato.md](./docs/contrato.md)**. O resumo
 ### 🪟 Estou no Windows
 
 Siga primeiro o guia **[Preparando o Windows](./docs/windows.md)** (WSL2, Docker
-Desktop e \`make\`). Depois, **todos os comandos são digitados no terminal do
+Desktop e `make`). Depois, **todos os comandos são digitados no terminal do
 Ubuntu (WSL)**, nunca no PowerShell.
 
 ### 🐧 Estou no Linux ou no Mac
 
-Além do Docker, falta só o \`make\`:
+Além do Docker, falta só o `make`:
 
 | Sistema | Como instalar |
 |---|---|
-| Ubuntu / Debian | \`sudo apt update && sudo apt install make\` |
-| Fedora | \`sudo dnf install make\` |
-| Mac | \`xcode-select --install\` |
+| Ubuntu / Debian | `sudo apt update && sudo apt install make` |
+| Fedora | `sudo dnf install make` |
+| Mac | `xcode-select --install` |
 
 ---
 
@@ -75,9 +75,9 @@ Além do Docker, falta só o \`make\`:
 Você vai precisar do **Docker** aberto. Só isso: não precisa instalar Python
 nem PostgreSQL.
 
-1. \`make instalar\` — baixa as ferramentas prontas da Jornada (só na primeira
+1. `make instalar` — baixa as ferramentas prontas da Jornada (só na primeira
    vez; depois ficam guardadas no seu computador).
-2. \`make subir\` — liga tudo e deixa o ambiente pronto, com os dados da Liga já
+2. `make subir` — liga tudo e deixa o ambiente pronto, com os dados da Liga já
    carregados.
 
 Pronto. Comece lendo o [contrato](./docs/contrato.md).
@@ -88,24 +88,24 @@ Pronto. Comece lendo o [contrato](./docs/contrato.md).
 
 ### 1. Baixe o repositório
 
-\`\`\`bash
+```bash
 cd ~
 git clone https://github.com/sudoers-ai/jornada_dados_capstone.git
 cd jornada_dados_capstone
-\`\`\`
+```
 
 ### 2. Confira o terreno
 
-\`\`\`bash
+```bash
 make verificar
-\`\`\`
+```
 
 ### 3. Instale as ferramentas e suba o ambiente
 
-\`\`\`bash
+```bash
 make instalar   # baixa as ferramentas prontas da Jornada (só na primeira vez)
 make subir      # liga tudo, com os dados da Liga já carregados
-\`\`\`
+```
 
 Sobe o **armazenamento** (PostgreSQL, já com os dados da Liga carregados) e o
 **container da plataforma** (Python), onde a equipe roda o pipeline, os
@@ -113,13 +113,13 @@ contratos e os testes.
 
 > Se um dia aparecer "há versão nova", é porque a Jornada melhorou as
 > ferramentas. Enquanto você estiver no meio de um desafio, nada muda. Quando
-> quiser atualizar, feche os desafios abertos e rode \`make atualizar\`.
+> quiser atualizar, feche os desafios abertos e rode `make atualizar`.
 
 ### 4. Veja onde estão
 
-\`\`\`bash
+```bash
 make status
-\`\`\`
+```
 
 Mostra os serviços e, parte por parte, se os arquivos da entrega já existem.
 Como você ainda não começou, tudo aparece em ⬜.
@@ -130,16 +130,16 @@ Como você ainda não começou, tudo aparece em ⬜.
 
 1. **Leia o contrato:** [docs/contrato.md](./docs/contrato.md). Escolha o **foco**
    (analítico ou RAG).
-2. **Copie os modelos** de [\`templates/\`](./templates/) para [\`entrega/\`](./entrega/)
+2. **Copie os modelos** de [`templates/`](./templates/) para [`entrega/`](./entrega/)
    e preencha. Os modelos servem aos dois focos.
-3. **Construa o pipeline** em \`entrega/pipeline/rodar.py\`. Ele lê a
-   [\`fonte/\`](./fonte/), cria a camada de consumo no schema \`plataforma_gold\` e
-   grava \`entrega/evidencias/manifesto.json\`.
+3. **Construa o pipeline** em `entrega/pipeline/rodar.py`. Ele lê a
+   [`fonte/`](./fonte/), cria a camada de consumo no schema `plataforma_gold` e
+   grava `entrega/evidencias/manifesto.json`.
 4. **Escreva os contratos e os testes.** Os contratos descrevem as tabelas de
    consumo; os testes pegam os erros que importam.
-5. **Confira:** \`make conferir\`.
+5. **Confira:** `make conferir`.
 
-\`\`\`
+```
   A EQUIPE CONSTRÓI            O REPOSITÓRIO CONFERE              A BANCA AVALIA
 ┌──────────────────┐        ┌───────────────────────────┐     ┌──────────────────┐
 │ entrega/ (8      │        │ make conferir             │     │ a rubrica, com   │
@@ -147,38 +147,38 @@ Como você ainda não começou, tudo aparece em ⬜.
 │ contrato)        │        │ passam? contratos batem?   │     │ cenário na hora  │
 └──────────────────┘        └───────────────────────────┘     └──────────────────┘
        completo × incompleto, roda × não roda   │   a NOTA sai aqui
-\`\`\`
+```
 
-### \`make conferir\` — a entrega está completa e roda?
+### `make conferir` — a entrega está completa e roda?
 
-\`\`\`bash
+```bash
 make conferir        # confere as 8 partes
 make conferir p=4    # confere só uma parte (de 1 a 8)
-\`\`\`
+```
 
 Cada linha é um item: ✅ o que está pronto, ❌ o que falta (o texto diz o que
 resolve). A conferência:
 
 1. vê se os arquivos de cada parte existem e estão preenchidos;
-2. **roda o pipeline da equipe** e confere a camada \`plataforma_gold\`;
+2. **roda o pipeline da equipe** e confere a camada `plataforma_gold`;
 3. compara cada **contrato** com a tabela produzida (colunas, chave única, nulos, mínimo de linhas);
-4. roda os **testes da equipe** (\`pytest\`);
+4. roda os **testes da equipe** (`pytest`);
 5. confere o manifesto, o fluxo, os SLOs, o runbook, o catálogo e a linhagem.
 
 Ela **não julga qualidade**. Isso é da banca.
 
-### \`make status\` e \`make progresso\`
+### `make status` e `make progresso`
 
-\`make status\` mostra os serviços e o resumo das partes; \`make progresso\` mostra
+`make status` mostra os serviços e o resumo das partes; `make progresso` mostra
 o placar das oito partes pela presença dos arquivos. Nenhum dos dois roda o
-pipeline — a prova de verdade é o \`make conferir\`.
+pipeline — a prova de verdade é o `make conferir`.
 
 ---
 
 ## 🎓 A banca
 
 A nota é da banca, pela **[rubrica](./docs/rubrica.md)** (10 itens, pesos de 1 a
-2). O \`make conferir\` é pré-requisito: uma entrega que não passa na conferência
+2). O `make conferir` é pré-requisito: uma entrega que não passa na conferência
 não vai à banca. Na demonstração, a banca **muda um cenário na hora** e observa
 como a equipe raciocina.
 
@@ -186,7 +186,7 @@ como a equipe raciocina.
 
 ## 📏 As duas regras da Jornada
 
-- **Nenhuma etapa passa só por subir o ambiente.** O \`make conferir\` sempre pede
+- **Nenhuma etapa passa só por subir o ambiente.** O `make conferir` sempre pede
   o trabalho da equipe (o pipeline, os contratos, os testes).
 - **Os dados saem iguais em qualquer máquina.** A [fonte](./fonte/) tem semente
   fixa e as versões das bibliotecas estão travadas no container.
@@ -197,8 +197,8 @@ como a equipe raciocina.
 
 | Serviço | Endereço | Para quê |
 |---|---|---|
-| **PostgreSQL** | \`localhost:9841\`, banco \`plataforma\`, usuário \`sudoers\`, senha \`password\` | o armazenamento da plataforma (já com os dados da Liga) |
-| **plataforma** | container Python (\`make plataforma\` abre um shell) | onde o pipeline, os contratos e os testes da equipe rodam |
+| **PostgreSQL** | `localhost:9841`, banco `plataforma`, usuário `sudoers`, senha `password` | o armazenamento da plataforma (já com os dados da Liga) |
+| **plataforma** | container Python (`make plataforma` abre um shell) | onde o pipeline, os contratos e os testes da equipe rodam |
 
 ---
 
@@ -283,10 +283,10 @@ O curso completo: [do Transacional ao Big Data](https://www.youtube.com/playlist
 * [📜 O contrato](./docs/contrato.md) — o que entregar e os critérios de aceite
 * [🎓 A rubrica da banca](./docs/rubrica.md) — como a nota sai
 * [✅ Checklist da equipe](./docs/checklist.md)
-* [🧩 Os modelos](./templates/README.md) — para copiar para \`entrega/\`
+* [🧩 Os modelos](./templates/README.md) — para copiar para `entrega/`
 * [🗃️ A fonte](./fonte/README.md) — os dados, iguais em qualquer máquina
 * [🪟 Preparando o Windows](./docs/windows.md)
-* [⌨️ Comandos](./docs/comandos.md) — todo \`make\` e o que ele faz
+* [⌨️ Comandos](./docs/comandos.md) — todo `make` e o que ele faz
 
 ---
 
@@ -300,4 +300,4 @@ Este projeto está licenciado sob a **Licença SUDOERS**.
 
 ---
 
-# ➡️ Comece lendo o [contrato](./docs/contrato.md), depois copie os [modelos](./templates/README.md) para \`entrega/\`.
+# ➡️ Comece lendo o [contrato](./docs/contrato.md), depois copie os [modelos](./templates/README.md) para `entrega/`.

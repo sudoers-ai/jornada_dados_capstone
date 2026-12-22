@@ -1,6 +1,6 @@
 # 3. Arquitetura e trade-offs
 
-> Preencha e salve em \`entrega/03_arquitetura.md\`.
+> Preencha e salve em `entrega/03_arquitetura.md`.
 
 ## O desenho
 <!-- Um diagrama (ASCII, Mermaid ou imagem) das camadas: fonte -> ingestão ->

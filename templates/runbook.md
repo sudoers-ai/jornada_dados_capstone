@@ -1,6 +1,6 @@
 # Runbook da plataforma
 
-> Preencha e salve em \`entrega/runbook.md\`. O que fazer quando algo dá errado.
+> Preencha e salve em `entrega/runbook.md`. O que fazer quando algo dá errado.
 
 ## A carga falhou
 <!-- Como descobrir onde parou e como reprocessar sem duplicar dados. -->

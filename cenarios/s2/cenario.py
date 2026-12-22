@@ -72,6 +72,9 @@ def conferir(aberto_em):
         r.append((True, "a receita de todos os dias bate com a fonte (os 3 dias foram corrigidos)"))
     if marcados == maus:
         r.append((True, "so os 3 dias de s2_reprocessar ficaram marcados; os outros nao foram tocados"))
+    elif len(marcados) == len(ref):
+        r.append((False, "todos os dias ficaram marcados (o script com o defeito marca todos): reabra com "
+                         "make cenario c=s2, traga o seu codigo de chamados/s2.anterior.py e rode de novo"))
     elif marcados - maus:
         r.append((False, "voce recalculou dias demais (%d marcados; so os 3 de s2_reprocessar deveriam ser)"
                   % len(marcados)))

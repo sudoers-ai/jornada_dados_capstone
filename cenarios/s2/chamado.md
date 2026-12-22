@@ -11,6 +11,6 @@
 
 ## Como resolver
 
-1. Rode: `make rodar f=chamados/s2.py`. Hoje ele recalcula **todos** os dias.
+1. Leia `chamados/s2.py`: hoje ele recalcula **todos** os dias. Se você rodar assim, a tabela fica toda marcada; para ter o chamado de volta, reabra com `make cenario c=s2` (se você já mudou o arquivo, a sua versão fica em `chamados/s2.anterior.py`).
 2. Veja quais dias reprocessar: `SELECT dia FROM chamados.s2_reprocessar` (`make psql`).
 3. Atualize **só** esses dias (receita + `recalculado_em`), rode de novo e: `make conferir c=s2`

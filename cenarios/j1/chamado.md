@@ -4,8 +4,8 @@
 
 > O painel de receita por UF que a plataforma publica está **acima** do que o
 > nosso fechamento mostra, e a diferença é sempre para mais. O script que monta
-> a tabela é o `chamados/j1.py`. Dá para deixar a receita **igual à do
-> financeiro**?
+> a tabela é o `chamados/j1.py`. Dá para deixar a receita
+> **igual à do financeiro**?
 
 **Está resolvido quando:** a tabela `chamados.j1` tem uma linha por UF (SP, MG, RJ) com a receita **só dos pedidos concluídos** — os cancelados não entram no faturamento.
 

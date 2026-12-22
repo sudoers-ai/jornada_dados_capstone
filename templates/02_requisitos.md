@@ -1,6 +1,6 @@
 # 2. Requisitos
 
-> Preencha e salve em \`entrega/02_requisitos.md\`.
+> Preencha e salve em `entrega/02_requisitos.md`.
 
 ## Requisitos funcionais
 <!-- O que a plataforma precisa fazer. Uma linha por requisito. -->

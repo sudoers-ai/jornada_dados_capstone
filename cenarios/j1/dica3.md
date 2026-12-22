@@ -6,5 +6,6 @@ Filtre os concluídos antes de somar. Na consulta, acrescente:
 WHERE p.status = 'concluido'
 ```
 
-(ou, no pandas, `df = df[df["status"] == "concluido"]` antes do `groupby`).
+(ou, no pandas: traga também `p.status` no `SELECT` e use
+`df = df[df["status"] == "concluido"]` antes do `groupby`).
 Rode de novo e `make conferir c=j1`.

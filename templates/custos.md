@@ -1,6 +1,6 @@
 # Estimativa de custos
 
-> Preencha e salve em \`entrega/custos.md\`.
+> Preencha e salve em `entrega/custos.md`.
 
 ## O que custa
 <!-- Armazenamento, processamento, orquestração, modelo de IA (se o foco for RAG). -->

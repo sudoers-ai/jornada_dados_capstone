@@ -1,6 +1,6 @@
 # 1. Problema e escopo
 
-> Preencha e salve em \`entrega/01_escopo.md\`.
+> Preencha e salve em `entrega/01_escopo.md`.
 
 ## O problema de negócio
 <!-- Qual decisão ou produto de IA esta plataforma alimenta? Quem usa e para quê? -->

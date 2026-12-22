@@ -10,12 +10,12 @@ Depois, **todos os comandos do capstone são digitados no terminal do Ubuntu
 
 No **PowerShell como administrador**:
 
-\`\`\`powershell
+```powershell
 wsl --install
-\`\`\`
+```
 
 Reinicie o computador quando ele pedir. Ao voltar, o Ubuntu abre sozinho e pede
-um **usuário e uma senha do Linux** (anote a senha: ela é usada no \`sudo\`).
+um **usuário e uma senha do Linux** (anote a senha: ela é usada no `sudo`).
 
 ## 2. Instale o Docker Desktop
 
@@ -24,34 +24,34 @@ Baixe em <https://www.docker.com/products/docker-desktop/> e instale. Em
 **Settings → Resources → WSL Integration**, ligue a integração com o seu Ubuntu.
 Deixe o Docker Desktop **aberto** enquanto trabalha.
 
-## 3. Instale o \`make\` no Ubuntu
+## 3. Instale o `make` no Ubuntu
 
 No terminal do **Ubuntu** (não no PowerShell):
 
-\`\`\`bash
+```bash
 sudo apt update && sudo apt install -y make git
-\`\`\`
+```
 
 ## 4. Baixe o repositório **dentro do Linux**
 
-Importante: clone na **pasta do Linux** (\`~\`), não em \`/mnt/c\`. Dentro do
-\`/mnt/c\` o Docker fica lento.
+Importante: clone na **pasta do Linux** (`~`), não em `/mnt/c`. Dentro do
+`/mnt/c` o Docker fica lento.
 
-\`\`\`bash
+```bash
 cd ~
 git clone https://github.com/sudoers-ai/jornada_dados_capstone.git
 cd jornada_dados_capstone
-\`\`\`
+```
 
 ## 5. Confira e suba
 
-\`\`\`bash
+```bash
 make verificar
 make subir
-\`\`\`
+```
 
 Pronto. Volte ao [README principal](../README.md) e siga a partir de
 **Começando**.
 
 > ⚠️ Regra de ouro no Windows: o terminal é sempre o do **Ubuntu**. Se um comando
-> der \`make: command not found\`, você provavelmente está no PowerShell.
+> der `make: command not found`, você provavelmente está no PowerShell.

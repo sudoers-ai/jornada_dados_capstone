@@ -2,10 +2,10 @@
 
 > ⬅️ [README principal](../README.md) · [contrato](../docs/contrato.md) · [rubrica](../docs/rubrica.md)
 
-Estes são os **modelos** que a equipe copia para a pasta \`entrega/\` e preenche.
+Estes são os **modelos** que a equipe copia para a pasta `entrega/` e preenche.
 Cada um corresponde a uma parte do contrato. Copie o que for usar:
 
-\`\`\`bash
+```bash
 mkdir -p entrega/adr entrega/contratos entrega/pipeline entrega/testes \
          entrega/orquestracao entrega/monitoramento entrega/governanca entrega/evidencias
 cp templates/01_escopo.md            entrega/01_escopo.md
@@ -19,8 +19,8 @@ cp templates/runbook.md              entrega/runbook.md
 cp templates/catalogo.yml            entrega/governanca/catalogo.yml
 cp templates/linhagem.yml            entrega/governanca/linhagem.yml
 cp templates/custos.md               entrega/custos.md
-\`\`\`
+```
 
 Os mesmos modelos servem aos **dois focos** (consumo analítico e suporte a RAG):
-só muda o que você escreve dentro deles. A conferência (\`make conferir\`) olha a
+só muda o que você escreve dentro deles. A conferência (`make conferir`) olha a
 **estrutura**; a **qualidade** é da banca.

@@ -86,15 +86,41 @@ def miolo(t):
     return [l for l in linhas if l and not LINHA_DO_FOCO.match(l.lower())]
 
 
+# nestes modelos a equipe pode manter tudo, desde que diga o porque em descricao
+COM_PORQUE = ("fluxo.yml", "slo.yml")
+
+
+def sem_porque(equipe, modelo):
+    """O .yml da equipe sem o que nao explica nada: descricao vazia, apagada ou a do modelo (mudando
+    so os espacos) vale a do modelo. Comentario o YAML ja descarta."""
+    if isinstance(equipe, list) and isinstance(modelo, list) and len(equipe) == len(modelo):
+        return [sem_porque(e, m) for e, m in zip(equipe, modelo)]
+    if not (isinstance(equipe, dict) and isinstance(modelo, dict)):
+        return equipe
+    saida = {k: sem_porque(v, modelo.get(k)) for k, v in equipe.items()}
+    escrito, veio = (" ".join(str(d.get("descricao") or "").split()) for d in (equipe, modelo))
+    if escrito in ("", veio):
+        saida.pop("descricao", None)
+        if "descricao" in modelo:
+            saida["descricao"] = modelo["descricao"]
+    return saida
+
+
 def e_o_modelo(caminho, modelo):
     """True quando o arquivo da entrega nao tem nada que o modelo ja nao trouxesse."""
     originais = ORIGINAIS[modelo]
     if caminho.endswith(".md"):
         return not set(miolo(texto(caminho))) - {l for o in originais for l in miolo(o)}
-    return carregar_yaml(caminho) in [yaml.safe_load(o) for o in originais]
+    dado, publicados = carregar_yaml(caminho), [yaml.safe_load(o) for o in originais]
+    if modelo in COM_PORQUE:
+        return any(sem_porque(dado, o) == o for o in publicados)
+    return dado in publicados
 
 
 def nao_preenchido(caminho, modelo):
+    if modelo in COM_PORQUE:
+        return ("x", "entrega/%s: Está igual ao modelo. Se a equipe decidiu manter, escreva o porquê "
+                     "em descricao; comentário não conta." % caminho)
     return ("x", "entrega/%s ainda e o modelo, sem preencher (templates/%s): escreva o da equipe"
             % (caminho, modelo))
 

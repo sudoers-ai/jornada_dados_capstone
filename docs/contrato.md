@@ -41,7 +41,10 @@ A conferência automática aprova a entrega quando **tudo** abaixo vale. Ela
 não roda:
 
 1. os arquivos de cada parte existem e estão preenchidos (o modelo copiado sem
-   preencher não conta, nem o `entrega/README.md` como veio no repositório);
+   preencher não conta, nem o `entrega/README.md` como veio no repositório).
+   No `fluxo.yml` e no `slo.yml` a equipe pode manter o modelo, desde que
+   escreva o porquê em `descricao`; comentário não conta, e `descricao` vazia,
+   apagada ou igual à do modelo também não;
 2. há foco declarado e os cinco requisitos não funcionais aparecem;
 3. há ao menos 3 ADRs;
 4. o **pipeline roda sem erro** e cria ao menos uma tabela em `plataforma_gold`;

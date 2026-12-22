@@ -12,6 +12,7 @@ Monta entregas em uma pasta temporaria (a entrega da equipe nao e tocada):
   - um manifesto velho com um pipeline que nao grava manifesto: reprova.
 """
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -166,6 +167,41 @@ def casos_da_revisao(base):
     tenta("os modelos de hoje estao em liga/modelos_originais.json", em_dia)
 
 
+def casos_do_porque(base):
+    """fluxo.yml e slo.yml: a equipe pode manter o modelo se disser o porque em descricao."""
+    pasta = os.path.join(base, "entrega")
+    usar(pasta)
+    porque = "mantivemos: a fonte chega uma vez por dia"
+    for destino, modelo in [("orquestracao/fluxo.yml", "fluxo.yml"), ("monitoramento/slo.yml", "slo.yml")]:
+        original = ler("templates", modelo)
+        aviso = ("entrega/%s: Está igual ao modelo. Se a equipe decidiu manter, escreva o porquê "
+                 "em descricao; comentário não conta." % destino)
+
+        def itens(conteudo):
+            gravar(pasta, destino, conteudo)
+            return [(s, t) for s, t in conferir.parte_6() if modelo in t]
+
+        def descricoes(novo):
+            return re.sub(r"(?m)^( +descricao:) (.*)$", lambda m: m.group(1) + novo(m.group(2)), original)
+
+        for nome, conteudo in [
+                ("o modelo como veio", original),
+                ("so um comentario a mais", "# %s\n%s" % (porque, original)),
+                ("comentario na linha da descricao", descricoes(lambda d: " %s  # %s" % (d, porque))),
+                ("descricao vazia", descricoes(lambda d: ' ""')),
+                ("descricao sem valor", descricoes(lambda d: "")),
+                ("descricao apagada", re.sub(r"(?m)^ +descricao:.*\n", "", original)),
+                ("descricao do modelo com espacos a mais", descricoes(lambda d: ' "  %s  "' % d)),
+                ("descricao vazia no alto do arquivo", 'descricao: ""\n' + original)]:
+            tenta("%s reprova: %s" % (modelo, nome), lambda: itens(conteudo) == [("x", aviso)])
+        for nome, conteudo in [
+                ("porque numa descricao", re.sub(r"(descricao:) .*", r'\1 "%s"' % porque, original, count=1)),
+                ("porque em todas", descricoes(lambda d: ' "%s"' % porque)),
+                ("porque no alto do arquivo", 'descricao: "%s"\n%s' % (porque, original))]:
+            tenta("%s aprova: %s" % (modelo, nome),
+                  lambda: [s for s, t in itens(conteudo)] == ["ok"])
+
+
 def main():
     tmp = tempfile.mkdtemp()
     try:
@@ -217,6 +253,7 @@ def main():
         confere("manifesto de uma execucao antiga nao vale",
                 any("manifesto.json" in t for s, t in conferir.parte_4() if s == "x"))
         casos_da_revisao(os.path.join(tmp, "revisao"))
+        casos_do_porque(os.path.join(tmp, "porque"))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     if falhas:

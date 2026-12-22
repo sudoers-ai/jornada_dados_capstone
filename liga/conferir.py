@@ -70,10 +70,11 @@ def resumo(t):
 
 
 def miolo(t):
-    """O que sobra de um .md sem os comentarios, as linhas de instrucao (citacao) e a linha do foco."""
+    """O que sobra de um .md sem os comentarios e a linha do foco. As citacoes contam: as que o
+    modelo ja traz se anulam na comparacao com ele."""
     t = re.sub(r"<!--.*?-->", "", t, flags=re.S)
     linhas = [" ".join(l.split()) for l in t.splitlines()]
-    return [l for l in linhas if l and not l.startswith((">", "foco:"))]
+    return [l for l in linhas if l and not l.startswith("foco:")]
 
 
 def e_o_modelo(caminho, modelo):
@@ -189,7 +190,8 @@ def parte_4():
     else:
         itens.append(("x", "o pipeline rodou, mas o schema %s ficou sem tabelas" % SCHEMA))
     if not os.path.exists(MANIFESTO):
-        itens.append(("x", "o pipeline precisa gravar entrega/evidencias/manifesto.json (tabelas, linhas, slos, gerado_em)"))
+        itens.append(("x", "o pipeline precisa gravar, a cada execucao, entrega/evidencias/manifesto.json "
+                            "(tabelas, slos, gerado_em); a conferencia apaga o anterior antes de rodar"))
     else:
         try:
             m = json.load(open(MANIFESTO, encoding="utf-8"))

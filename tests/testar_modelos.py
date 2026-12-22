@@ -106,6 +106,12 @@ def main():
         sobra = vermelhos()
         confere("texto da equipe aprova%s" % (": " + "; ".join(sobra) if sobra else ""), not sobra)
 
+        for destino, modelo in COPIAS.items():
+            if destino.endswith(".md"):
+                gravar(tmp, destino, ler("templates", modelo) + "\n> " + TEXTO_DA_EQUIPE.strip() + "\n")
+        sobra = vermelhos()
+        confere("texto so em citacao aprova%s" % (": " + "; ".join(sobra) if sobra else ""), not sobra)
+
         gravar(tmp, "01_escopo.md", ler("templates", "01_escopo.md").replace("foco: analytics\n", "")
                + TEXTO_DA_EQUIPE)
         confere("foco citado so em comentario nao conta",

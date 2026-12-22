@@ -37,6 +37,21 @@ def preparar(origem):
             shutil.copytree(s, d) if os.path.isdir(s) else shutil.copy2(s, d)
 
 
+def guardar_readme():
+    """O entrega/README.md e versionado: devolve o conteudo para repor no fim."""
+    try:
+        with open(os.path.join(ENTREGA, "README.md"), "rb") as fh:
+            return fh.read()
+    except FileNotFoundError:
+        return None
+
+
+def repor_readme(conteudo):
+    if conteudo is not None:
+        with open(os.path.join(ENTREGA, "README.md"), "wb") as fh:
+            fh.write(conteudo)
+
+
 def conferir():
     """Roda make conferir. Devolve True se passou (exit 0)."""
     r = subprocess.run(["make", "conferir"], cwd=RAIZ,
@@ -61,6 +76,7 @@ def main():
 
     print("Provando o make conferir em %d casos\n" % len(casos))
     falhas = 0
+    readme = guardar_readme()
     try:
         for nome, origem, esperado_ok in casos:
             preparar(origem)
@@ -74,7 +90,8 @@ def main():
                 print("  %s❌%s %-28s esperava %s e veio o contrario" % (R, F, nome, alvo))
                 print("      " + saida.strip()[-800:].replace("\n", "\n      "))
     finally:
-        preparar(None)  # deixa entrega/ limpa
+        preparar(None)  # deixa entrega/ limpa...
+        repor_readme(readme)  # ...so com o esqueleto versionado
 
     print()
     if falhas:

@@ -119,6 +119,7 @@ def casos_da_revisao(base):
     cheio = escopo + TEXTO_DA_EQUIPE
     gravar(outros, "01_escopo.md", cheio)
     gravar(pasta, "01_escopo.md", cheio)
+    # hoje a conferencia nao le os modelos do disco; se voltar a ler por MODELOS, o caso pega
     conferir.MODELOS = outros
     tenta("preenchido dentro de templates/ e copiado aprova", lambda: not do_modelo(conferir.parte_1))
     os.remove(os.path.join(outros, "01_escopo.md"))

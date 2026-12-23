@@ -112,6 +112,7 @@ testar-trilha: ## (manutencao) conferir vermelho no vazio e nas entregas .errada
 testar-docs: ## (manutencao) links, comandos make e as 8 partes batem; e a sentinela da familia (sem Docker)
 	@python3 tests/conferir_docs.py
 	@python3 checar_familia.py
+	@python3 tests/test_recusa.py
 	@$(MAKE) --no-print-directory conferir-videos
 
 # Guarda: a prova publica apaga e refaz o seu trabalho (chamados/) para testar do zero.

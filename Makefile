@@ -96,7 +96,7 @@ rodar:       ## roda um arquivo .py no container (make rodar f=chamados/j1.py)
 
 # ---------------------------------------------------------------- provas
 conferir:    ## a entrega (p=N uma parte) ou um chamado (c=j1): esta certo?
-	@if [ -n "$(c)" ]; then bash scripts/cenario.sh conferir "$(c)"; else bash scripts/conferir.sh "$(p)"; fi
+	@if [ -n "$(c)" ]; then bash scripts/cenario.sh conferir "$(c)"; else bash scripts/conferir.sh "$(or $(p),$(e))"; fi
 
 progresso:   ## o placar da entrega (as 8 partes, pela presenca dos arquivos)
 	@bash scripts/esperar.sh >/dev/null 2>&1 || true

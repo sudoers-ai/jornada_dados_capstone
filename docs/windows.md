@@ -34,14 +34,19 @@ sudo apt update && sudo apt install -y make git
 
 ## 4. Baixe o repositório **dentro do Linux**
 
-Importante: clone na **pasta do Linux** (`~`), não em `/mnt/c`. Dentro do
+Importante: clone na **pasta do Linux** (`~/jornada`), não em `/mnt/c`. Dentro do
 `/mnt/c` o Docker fica lento.
 
+Digite uma linha de cada vez:
+
 ```bash
-cd ~
+mkdir -p ~/jornada
+cd ~/jornada
 git clone https://github.com/sudoers-ai/jornada_dados_capstone.git
 cd jornada_dados_capstone
 ```
+
+É a mesma pasta do botão **Instalar**, então a Jornada reconhece a cópia. Se ela já estiver aberta, recarregue a página.
 
 ## 5. Confira e suba
 

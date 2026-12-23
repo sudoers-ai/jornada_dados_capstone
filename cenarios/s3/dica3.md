@@ -3,6 +3,8 @@
 Escreva uma função que aplica as 3 regras a um lote e devolve True/False:
 
 ```python
+from liga.cenarios import sql
+
 clientes = set(sql("SELECT cliente_id FROM chamados.s3_clientes")["cliente_id"])
 def aprova(lote):
     df = sql("SELECT pedido_id, cliente_id, valor_total FROM chamados.%s" % lote)

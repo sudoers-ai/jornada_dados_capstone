@@ -2,7 +2,7 @@
 """
 Chamado s2: corrigir a receita diaria SO dos dias que vieram errados.
 
-A tabela chamados.s2 ja existe (um dia por linha). Rode:
+A tabela chamados.s2 ja existe (um dia por linha). Depois de consertar, rode:
 
     make rodar f=chamados/s2.py
 """

@@ -2,7 +2,7 @@
 """
 Chamado p3: a receita por dia da camada de consumo, de forma INCREMENTAL.
 
-A tabela chamados.p3 ja vem com o historico (origem='historico'). Rode:
+A tabela chamados.p3 ja vem com o historico (origem='historico'). Depois de consertar, rode:
 
     make rodar f=chamados/p3.py
 """

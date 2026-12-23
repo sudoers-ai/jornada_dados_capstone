@@ -4,7 +4,8 @@ Testa os chamados do dia a dia (cenarios/), do jeito que a equipe faria.
 
 Ferramenta de quem MANTEM o repositorio. Roda DENTRO do container:
 
-    make testar-cenarios            abre, reprova, pede as dicas e desfaz cada chamado
+    make testar-cenarios            abre, reprova, pede as dicas, roda o script como veio
+                                    (continua reprovado) e desfaz cada chamado
     make testar-cenarios s=PASTA    e tambem roda PASTA/<c>.py como chamados/<c>.py (passa),
                                     e cada PASTA/<c>.errada*.py (deve ser recusada)
 
@@ -33,11 +34,17 @@ from liga.banco import R, V, F, C, conexao         # noqa: E402
 ANSI = re.compile(r"\x1b\[[0-9;]*m")
 
 
-def rodar(*args):
+def saida_de(*args):
+    """Roda um comando dos chamados; devolve (codigo, a saida inteira sem cores)."""
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):
         codigo = cenarios.main(list(args))
-    saida = ANSI.sub("", buf.getvalue())
+    return codigo, ANSI.sub("", buf.getvalue())
+
+
+def rodar(*args):
+    """Como o saida_de, mas devolve so a ultima linha."""
+    codigo, saida = saida_de(*args)
     linhas = [l.strip() for l in saida.splitlines() if l.strip()]
     return codigo, (linhas[-1] if linhas else "")
 
@@ -109,6 +116,16 @@ def main():
             for n in range(1, 4):
                 if rodar("dica", c)[0] != 0:
                     falhou(c, "make dica falhou na dica %d" % n)
+            # o script como veio, rodado: continua reprovado, e a mensagem diz como recuperar
+            aplicar(os.path.join(cenarios.PASTA, c, "modelo.py"), c)
+            cod, saida = saida_de("conferir", c)
+            if cod == 0:
+                falhou(c, "a conferencia passou com o script como veio")
+            elif c in ("p3", "s2") and "make cenario c=%s" % c not in saida:
+                falhou(c, "rodado o script como veio, a mensagem nao diz para reabrir com make cenario c=%s" % c)
+            else:
+                print("  ✅ %s reprova o script como veio" % c)
+            rodar("abrir", c)
             if solucoes:
                 sol = os.path.join(solucoes, c + ".py")
                 if not os.path.isfile(sol):

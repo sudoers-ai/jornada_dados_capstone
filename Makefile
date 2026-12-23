@@ -95,8 +95,8 @@ rodar:       ## roda um arquivo .py no container (make rodar f=chamados/j1.py)
 	@docker compose exec -T plataforma python "$(f)"
 
 # ---------------------------------------------------------------- provas
-conferir:    ## a entrega (p=N uma parte) ou um chamado (c=j1): esta certo?
-	@if [ -n "$(c)" ]; then bash scripts/cenario.sh conferir "$(c)"; else bash scripts/conferir.sh "$(p)"; fi
+conferir:    ## a entrega, uma parte (make conferir e=1) ou um chamado (c=j1): esta certo?
+	@if [ -n "$(c)" ]; then bash scripts/cenario.sh conferir "$(c)"; else bash scripts/conferir.sh "$(or $(e),$(p))"; fi
 
 progresso:   ## o placar da entrega (as 8 partes, pela presenca dos arquivos)
 	@bash scripts/esperar.sh >/dev/null 2>&1 || true
@@ -130,6 +130,8 @@ testar-sem-solucao: guarda-apagar ## (CI) a entrega vazia reprova, os chamados r
 	@if docker compose exec -T plataforma python -m liga.conferir >/dev/null 2>&1; then \
 	  echo "  X a conferencia aprovou com a entrega vazia"; exit 1; \
 	else echo "  ok a conferencia reprova a entrega vazia"; fi
+	@echo "  [sem-solucao] os modelos copiados sem preencher devem REPROVAR..."
+	@docker compose exec -T plataforma python tests/testar_modelos.py
 	@$(MAKE) --no-print-directory testar-cenarios
 
 testar-com-solucao: ## (provas privadas) aplica SOLUCOES= e confere que aprovam e as erradas reprovam

@@ -162,7 +162,7 @@ Como você ainda não começou, tudo aparece em ⬜.
 
 ```bash
 make conferir        # confere as 8 partes
-make conferir p=4    # confere só uma parte (de 1 a 8)
+make conferir e=4    # confere só uma parte (de 1 a 8)
 ```
 
 Cada linha é um item: ✅ o que está pronto, ❌ o que falta (o texto diz o que

@@ -452,6 +452,10 @@ def conferir(parte=None):
                 total_falhas += 1
             print("    %s %s" % (SIMB[simbolo], txt))
     print()
+    if total_falhas == 0 and parte:
+        print("%s✅ Parte %d conferida.%s Para conferir a entrega inteira: make conferir" % (V, parte, F))
+        print()
+        return True
     if total_falhas == 0:
         print("%s✅ Entrega completa e funcionando.%s A banca agora avalia a qualidade pela rubrica (docs/rubrica.md)." % (V, F))
         print()
@@ -469,7 +473,7 @@ def main(argv):
             parte = int(argv[0])
             assert 1 <= parte <= 8
         except (ValueError, AssertionError):
-            print("uso: make conferir   (ou  make conferir p=N , de 1 a 8)")
+            print("uso: make conferir   (ou  make conferir e=N , de 1 a 8)")
             return 2
     return 0 if conferir(parte) else 1
 

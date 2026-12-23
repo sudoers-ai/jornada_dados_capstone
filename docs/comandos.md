@@ -35,7 +35,7 @@ veja [Preparando o Windows](./windows.md).
 | `make` | Equivalente | Para quê |
 |---|---|---|
 | `make conferir` | `docker compose exec plataforma python -m liga.conferir` | a entrega está completa e roda? (as 8 partes) |
-| `make conferir p=4` | `... python -m liga.conferir 4` | confere só uma parte (de 1 a 8) |
+| `make conferir e=4` | `... python -m liga.conferir 4` | confere só uma parte (de 1 a 8) |
 | `make progresso` | `... python -m liga.progresso` | o placar das 8 partes (presença dos arquivos) |
 
 ## Chamados do dia a dia
